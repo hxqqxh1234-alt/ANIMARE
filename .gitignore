@@ -1,0 +1,28 @@
+# Local Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local data, credentials and editor state
+.env
+.env.*
+*.pem
+*.key
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+/private/
+/local/
+/captures/
+*.psd
+*.psb
+*.cmo3
+*.can3
+*.moc3
+*.model3.json
+*.motion3.json
+*.zip

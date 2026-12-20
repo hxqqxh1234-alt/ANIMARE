@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="495" viewBox="0 0 960 495" role="img" aria-labelledby="title desc">
+<title id="title">Held-out grid samples at t = 0.50</title>
+<desc id="desc">Orange rings are target samples, navy dots are estimates. The right grid uses a fitted correction.</desc>
+<rect width="960" height="495" rx="12" fill="#f1f5f4"/>
+<g font-family="sans-serif" font-size="18" fill="#173651">
+<g transform="translate(22 39)">
+<text x="35" font-weight="bold">BASELINE</text>
+<text x="35" y="423">Probe RMS · 6.081% of width</text>
+<polyline points="37.475,27.288 127.4,29.144 212.375,31.0 292.4,32.856 367.475,34.712" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="40.569,111.644 130.494,112.572 215.469,113.5 295.494,114.428 370.569,115.356" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="41.6,196.0 131.525,196.0 216.5,196.0 296.525,196.0 371.6,196.0" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="40.569,280.356 130.494,279.428 215.469,278.5 295.494,277.572 370.569,276.644" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="37.475,364.712 127.4,362.856 212.375,361.0 292.4,359.144 367.475,357.288" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="37.475,27.288 40.569,111.644 41.6,196.0 40.569,280.356 37.475,364.712" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="127.4,29.144 130.494,112.572 131.525,196.0 130.494,279.428 127.4,362.856" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="212.375,31.0 215.469,113.5 216.5,196.0 215.469,278.5 212.375,361.0" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="292.4,32.856 295.494,114.428 296.525,196.0 295.494,277.572 292.4,359.144" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="367.475,34.712 370.569,115.356 371.6,196.0 370.569,276.644 367.475,357.288" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<path d="M108.541,102.311 L128.315,97.212" stroke="#b95320" stroke-width="2"/>
+<circle cx="128.315" cy="97.212" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="108.541" cy="102.311" r="3.6" fill="#13445e"/>
+<path d="M109.778,209.384 L139.288,201.558" stroke="#b95320" stroke-width="2"/>
+<circle cx="139.288" cy="201.558" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="109.778" cy="209.384" r="3.6" fill="#13445e"/>
+<path d="M108.541,289.689 L128.219,284.435" stroke="#b95320" stroke-width="2"/>
+<circle cx="128.219" cy="284.435" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="108.541" cy="289.689" r="3.6" fill="#13445e"/>
+<path d="M211.698,103.558 L231.686,102.555" stroke="#b95320" stroke-width="2"/>
+<circle cx="231.686" cy="102.555" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="211.698" cy="103.558" r="3.6" fill="#13445e"/>
+<path d="M212.936,209.206 L242.032,207.759" stroke="#b95320" stroke-width="2"/>
+<circle cx="242.032" cy="207.759" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="212.936" cy="209.206" r="3.6" fill="#13445e"/>
+<path d="M211.698,288.442 L229.651,287.275" stroke="#b95320" stroke-width="2"/>
+<circle cx="229.651" cy="287.275" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="211.698" cy="288.442" r="3.6" fill="#13445e"/>
+<path d="M313.141,104.889 L321.146,109.881" stroke="#b95320" stroke-width="2"/>
+<circle cx="321.146" cy="109.881" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="313.141" cy="104.889" r="3.6" fill="#13445e"/>
+<path d="M314.378,209.016 L324.527,216.841" stroke="#b95320" stroke-width="2"/>
+<circle cx="324.527" cy="216.841" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="314.378" cy="209.016" r="3.6" fill="#13445e"/>
+<path d="M313.14,287.111 L316.341,292.026" stroke="#b95320" stroke-width="2"/>
+<circle cx="316.341" cy="292.026" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="313.14" cy="287.111" r="3.6" fill="#13445e"/>
+</g>
+<g transform="translate(497 39)">
+<text x="35" font-weight="bold">CORRECTED</text>
+<text x="35" y="423">Probe RMS · 0.446% of width</text>
+<polyline points="42.488,26.203 135.713,27.938 220.299,30.057 297.073,32.59 368.646,35.252" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="57.495,103.57 155.922,107.284 239.349,112.404 308.715,118.73 371.909,125.155" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="64.127,184.583 165.402,188.659 247.805,194.76 312.71,202.496 371.418,210.25" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="57.852,272.178 155.617,273.967 237.432,277.283 304.671,281.873 366.073,286.524" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="43.208,363.451 133.834,361.484 215.41,359.939 288.84,358.859 357.031,357.933" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="42.488,26.203 57.495,103.57 64.127,184.583 57.852,272.178 43.208,363.451" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="135.713,27.938 155.922,107.284 165.402,188.659 155.617,273.967 133.834,361.484" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="220.299,30.057 239.349,112.404 247.805,194.76 237.432,277.283 215.41,359.939" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="297.073,32.59 308.715,118.73 312.71,202.496 304.671,281.873 288.84,358.859" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<polyline points="368.646,35.252 371.909,125.155 371.418,210.25 366.073,286.524 357.031,357.933" fill="none" stroke="#7c9fad" stroke-width="1.7"/>
+<path d="M130.024,96.928 L128.315,97.212" stroke="#b95320" stroke-width="2"/>
+<circle cx="128.315" cy="97.212" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="130.024" cy="96.928" r="3.6" fill="#13445e"/>
+<path d="M139.665,201.418 L139.288,201.558" stroke="#b95320" stroke-width="2"/>
+<circle cx="139.288" cy="201.558" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="139.665" cy="201.418" r="3.6" fill="#13445e"/>
+<path d="M129.745,284.148 L128.219,284.435" stroke="#b95320" stroke-width="2"/>
+<circle cx="128.219" cy="284.435" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="129.745" cy="284.148" r="3.6" fill="#13445e"/>
+<path d="M233.72,102.332 L231.686,102.555" stroke="#b95320" stroke-width="2"/>
+<circle cx="231.686" cy="102.555" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="233.72" cy="102.332" r="3.6" fill="#13445e"/>
+<path d="M242.853,207.737 L242.032,207.759" stroke="#b95320" stroke-width="2"/>
+<circle cx="242.032" cy="207.759" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="242.853" cy="207.737" r="3.6" fill="#13445e"/>
+<path d="M231.518,287.093 L229.651,287.275" stroke="#b95320" stroke-width="2"/>
+<circle cx="229.651" cy="287.275" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="231.518" cy="287.093" r="3.6" fill="#13445e"/>
+<path d="M322.726,109.827 L321.146,109.881" stroke="#b95320" stroke-width="2"/>
+<circle cx="321.146" cy="109.881" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="322.726" cy="109.827" r="3.6" fill="#13445e"/>
+<path d="M325.617,216.938 L324.527,216.841" stroke="#b95320" stroke-width="2"/>
+<circle cx="324.527" cy="216.841" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="325.617" cy="216.938" r="3.6" fill="#13445e"/>
+<path d="M317.703,292.067 L316.341,292.026" stroke="#b95320" stroke-width="2"/>
+<circle cx="316.341" cy="292.026" r="7" stroke="#bb5922" stroke-width="2" fill="none"/>
+<circle cx="317.703" cy="292.067" r="3.6" fill="#13445e"/>
+</g>
+</g></svg>
