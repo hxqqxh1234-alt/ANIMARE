@@ -1,46 +1,54 @@
 # ANIMARE
 
-[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [Build guide](docs/build.md) · [Case notes](docs/cases.md)
+[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [Build guide](docs/build.md) · [Characters and experiments](docs/cases.md)
 
-**Start with an illustration. Direct a rig through conversation.** ANIMARE is an experimental workflow for making editable Live2D® portraits with a coding agent. You supply the art, describe the performance and judge the result.
+**Create and revise an editable Live2D® portrait through conversation, starting with one illustration.** ANIMARE aims to help people with no rigging experience make a character they want to use in VTube Studio.
 
-[![GPT, an unofficial portrait, looks right, blinks, speaks and returns to center. Four seconds of rendered model playback.](docs/media/GPT.gif)](docs/media/GPT.mp4)
+> Halfway through the turn, her far eye looks too wide. Adjust that part of the movement. Keep the front and side poses, and let me scrub both versions with the same camera.
 
-**GPT** · [Full-resolution clip](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [Still](docs/media/GPT.jpg) · 4 s · 30 fps · silent
+You describe the performance and judge the result. A coding agent separates the artwork, fills in hidden areas and writes the rig for that drawing. ANIMARE keeps the inputs for each revision, checks meshes and occlusion, and drives an external editor to produce a `.psd2live` project, a `.cmo3` file and a VTube Studio package. You can compare matching poses and return to an earlier build.
 
-This excerpt comes from a working model made with a single front view. Watch where the eyes move just before the head follows. The artist supplied no side views for this trial. The turn is deliberately modest. Hair and ribbon motion in this clip is animated by curves. No live hair physics or face capture is shown.
+**A front view is enough to start.** For wider turns, additional drawings show how much the far eye narrows, how the cheek opens up and when the hair covers the ear. The project has tried both approaches on different characters.
 
-## What can I try?
+## From rigging to interactive performance
 
-| You have | Start here |
+These results come from separate characters and local prototypes. Read the [case notes](docs/cases.md) for the evidence, or start with the [project skill](.agents/skills/animare/SKILL.md) and [public examples](docs/build.md).
+
+| Goal | Observed result |
 | --- | --- |
-| A browser | Unzip the repository and open [`docs/studio.html`](docs/studio.html). Step through the right turn, compare lighting, or zoom in. [`docs/index.html`](docs/index.html) opens the geometry lab. Both run offline. |
-| Python 3.10+ | Run `python -B -m inspection.demo` to find conflicting parameter writers, or `python -B -m dialogue.demo` to seek through a branching performance. Both use the standard library. |
-| Python and Pillow | Run `python -B beacon.py private/beacon`, then `python -B -m turnrig verify private/beacon/v01/input`. This generates a four-layer test instrument and checks its portable input. |
-| An agent and your own art | Open the checkout in a skills-aware coding environment. Use the [project skill](.agents/skills/animare/SKILL.md) with the [local tools](docs/build.md). The editor and optional renderer are separate installs. |
-| Node.js | Run `node controls/demo.mjs` for [motion, contact, tracking and speech controls](controls/README.md). |
+| [Turn both ways and keep the expression](docs/cases.md#turns) | Five drawings guided the eye sockets, jaw and ears through both turns. The rig retained independent gaze, blinking, six expressions and hair physics. The creator accepted it after trying it in VTube Studio. |
+| [Keep ears, neck and long hair attached](docs/cases.md#attachments) | The ears drifted less at the same turn range. Across 2,268 poses, cases of upper-neck exposure beyond 1% of neck width fell from 100 to 0. Abrupt stops revealed how individual locks settled. |
+| [Direct the face and upper body](docs/cases.md#performance) | With a fixed opening and smile, the mouth could round or spread. A local rig could lean, shift weight and lift alternate shoulders. During one lean the chest ornament moved 26 px while the nose stayed still. |
+| [Review a performance in ANIMARE Studio](docs/cases.md#studio) | The local workbench supports free framing, synchronized views, frame stepping and saved camera positions. A lighting prototype separates the background, character lighting and final grade. |
+| [Stage interactive dialogue](docs/cases.md#dialogue) | Three browser performances of the same script supported branching, interruption, saving and restoring. The repository includes a timing example for this kind of scene. |
 
-> Use $animare with the portrait I attached. Make a small right turn, blink and return to center. Keep the original. Show me a matched comparison before we widen the turn.
+## One front view · GPT
 
-The project skill gives the agent a production and revision procedure. The agent still has to decide where layers separate, reconstruct newly visible surfaces, write the drawing-specific rig and inspect the result. Missing evidence can call for more artwork. There is no general one-click converter here.
+[![GPT looks right, turns, blinks, opens her mouth and returns to center.](docs/media/GPT.gif)](docs/media/GPT.mp4)
 
-## What is reproducible?
+[Full-resolution clip](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [Still](docs/media/GPT.jpg) · [Case and rebuild results](docs/cases.md#gpt) · 4 s · 30 fps · silent
 
-A synthetic instrument in [Beacon](beacon.py) exercises a nested rig, mask, opacity, expression and motion. The integration test reopens the project, checks its runtime files, measures a **224 px** horizontal sweep and **36 px** lift, then decodes 120 frames when FFmpeg is available.
+Only one front view was supplied for this trial. Watch the eyes move before the head follows. This is native playback of the accepted model with a modest turn. Hair and ribbon movement is keyed. The clip shows no webcam input or live hair physics.
 
-For GPT, the public toolchain was tested locally on the **existing authored inputs**. Reopening the new build reproduced all 11 of its runtime files. Against the earlier accepted build, 10 of 11 matched byte for byte. The compiled model differed. The same 16 parameters read back identically through 420 frames. [See the pixel comparisons, failures, time accounting and limits.](docs/cases.md#gpt)
+## Try it locally
 
-A new operator taking unfamiliar artwork all the way through production remains an open test. This repository publishes the tooling and small examples. The only character media are a finished excerpt and previews of GPT. All other case notes are text only.
+- **See the motion.** Unzip the repository and open the [Studio clip viewer](docs/studio.html) to step through the turn, zoom in and compare full-frame grades. Open the [turn lab](docs/index.html) to see why a silhouette moves differently from a fixed point. Both pages work offline.
+- **Bring your own art.** Open the checkout in a coding environment with project skills. Follow the [setup guide](docs/build.md) and invoke [`$animare`](.agents/skills/animare/SKILL.md). Install PSD2Live and the optional native renderer separately. Layer boundaries and motion still require decisions for each drawing. Some poses may need extra artwork.
+- **Revise an existing build.** Follow the [revision procedure](.agents/skills/animare/references/revision.md) to keep a baseline, limit an edit to one area, check protected regions and undo or redo a selection. A [hair repair behind a shoulder](docs/cases.md#revision) shows why the motion must match on both sides of the comparison.
 
-## Explore the implementation
+| Run from the repository root | What to inspect |
+| --- | --- |
+| `python -B -m inspection.demo` | [Motions and expressions writing the same parameter](inspection/README.md) |
+| `python -B -m dialogue.demo` | [Seeking and restoring a moment across dialogue branches](dialogue/README.md) |
+| `node controls/demo.mjs` | [Strand contact, body gestures, tracking signals and mouth controls](controls/README.md) |
+| `python -B beacon.py private/beacon` | Generate [a four-layer instrument](beacon.py) with Pillow. Follow the [build guide](docs/build.md) to reopen, export and play the rig. |
 
-- [Authoring and recovery](docs/build.md) · [Rig validation](turnrig/model.py) · [Portable inputs](turnrig/bundle.py) · [Editor adapter](turnrig/compiler.py) · [Playback](turnrig/player.py)
-- [Ear, neck and hair attachment](docs/build.md#geometry) · [Image comparison](turnrig/review.py) · [Runtime inspection](inspection/README.md)
-- [Portrait Turn Lab](docs/engineering-notes.en.md) explains why a contour moves differently from a fixed landmark and how to correct a half-turn without disturbing its endpoints.
-- [Control experiments](controls/README.md) · [Dialogue clock](dialogue/README.md) · [What changed between cases](docs/cases.md#development-notes)
+Explore the code · [Turn geometry](docs/engineering-notes.en.md) · [Attachment and image checks](docs/build.md#geometry) · [Editor adapter](turnrig/compiler.py) · [Native playback](turnrig/player.py) · [Scope and dependencies](docs/build.md#scope)
 
 ## Project status
 
-ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is an independent, AI-assisted experiment. GPT is an unofficial personification. No affiliation or endorsement by OpenAI, Live2D or other tool makers is implied.
+ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is experimental. We have yet to test whether someone new to rigging can repeat the full workflow with unfamiliar artwork on another machine.
 
-The source is public for inspection. **No open-source license has been granted.** No third-party source code, SDK, runtime binary, original illustration, separated artwork, character model or tracking recording is included. See [scope and dependencies](docs/build.md#scope) for the boundary between the implementation and external tools.
+**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private. Only the GPT excerpt and previews are shown. Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
+
+This is an independent project developed with AI assistance. GPT is an unofficial character study. No affiliation with or endorsement by OpenAI, Live2D or other tool makers is implied.
