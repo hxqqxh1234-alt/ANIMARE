@@ -1,53 +1,46 @@
 # ANIMARE
 
-**A Natural-language Interface for Model Authoring, Rigging and Evaluation**
+[English](README.md) · [下载 ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [搭建与复验](docs/build.zh-CN.md) · [案例与失败记录](docs/cases.zh-CN.md)
 
-[English](README.md) · [工程笔记](docs/engineering-notes.md) · [下载实验包](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip)
+**给一张插画，用对话指导角色动起来。** ANIMARE 正在试验一条让没有绑定经验的人也能制作可编辑 Live2D® 半身角色的流程。你提供原画，描述她应该怎么动，最后判断像不像她。
 
-**实验阶段。** ANIMARE 想让没有绑定经验的人也能从一张插画出发，通过与 GPT 对话，做出可以操控的 Live2D® 角色。制作过程可能需要补画其他视角、修改素材、调用专业工具和人工验收。整套流程在新角色上的独立复现仍待验证。
+[![GPT 的 4 秒模型回放。视线先动，头部右转，眨眼、开口，再回到正面。](docs/media/GPT.gif)](docs/media/GPT.mp4)
 
-这次公开第一个组件 **Portrait Turn Lab**，用合成网格离线验证转头制作中的一个问题。当前代码不含对话入口、图片导入或模型导出功能。
+**GPT** · [高清成片](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [右转定格](docs/media/GPT.jpg) · 4 秒 · 每秒 30 帧 · 无声
 
-## 正面和侧面都满意，怎么只改转到一半的脸？
+这段画面来自一个只提供了正面图的实际模型。可以先看视线什么时候移向右侧，再看头部如何跟上。试作保留了较小的转幅。发丝和丝带由预先编排的曲线驱动，片中没有实时发丝物理或真人面捕。
 
-有时正面和侧面单独看都很自然，转到一半时，眼睛、嘴和下巴却像在各自滑动。假设我们补了一张中间视角，知道五官应该落在哪里，能否让它们一起回到合适的位置，同时保住已通过的姿势？
+## 从哪里开始
 
-实验只用一侧半程的 16 个位置拟合网格。下图中的 9 个点均未参与拟合。橙色圆环是目标，蓝点是网格给出的预测。
+| 手边的工具 | 可以试什么 |
+| --- | --- |
+| 浏览器 | 下载并解压，在本机打开 [`docs/studio.html`](docs/studio.html)，逐帧检查右转、对照光色和取景。打开 [`docs/index.html`](docs/index.html) 可以操作转头几何实验。两页均可离线使用。 |
+| Python 3.10 及以上 | 运行 `python -B -m inspection.demo` 查找同一参数的多个写入来源，或运行 `python -B -m dialogue.demo` 看分支对白如何定位到同一时刻。均只用标准库。 |
+| Python 和 Pillow | 运行 `python -B beacon.py private/beacon`，再运行 `python -B -m turnrig verify private/beacon/v01/input`，生成一个四层的合成仪表，复验可迁移的制作输入。 |
+| 编程智能体和自己的图 | 用支持项目技能的编程环境打开仓库，按[搭建说明](docs/build.zh-CN.md)准备工具，调用[项目技能](.agents/skills/animare/SKILL.md)。编辑器和可选渲染器需另行安装。 |
+| Node.js | 运行 `node controls/demo.mjs` 试验[发束接触、身体动作、视线和口型控制](controls/README.zh-CN.md)。 |
 
-![半程时，两张图使用相同的比例尺。修正后蓝点更接近橙色圆环。](docs/comparison.svg)
+> 用 $animare 处理我附上的角色图。先做一个小幅右转、眨眼和回正。保留原件，给我看同一机位下的对照，再决定要不要加大转幅。
 
-## 先看效果
+技能会指导智能体完成制作和返修。每张画仍需要单独判断分件边界、补出转动后露出的区域、编写绑定并回看实际效果。遇到重要的遮挡或透视信息缺失，可能需要补画。任意单图一键成模仍是未解决的问题。
 
-1. 下载并解压 [ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip)，用浏览器打开 `docs/index.html`。页面可离线使用，支持中英文切换。
-2. 在「半程」「正面」「对侧」「端点」之间切换。半程修正最强，受保护的姿势下两张网格重合。
-3. 在截面实验里把角度调到 60°。观察此时谁形成最右侧的轮廓，最初的标记点又去了哪里。
+## 已经验证到哪一步
 
-如需复算，在仓库根目录运行以下命令。只需 Python 3.10 或更高版本的标准库。
+[Beacon 合成仪表](beacon.py)覆盖父子网格、遮罩、透明度、表情和动作。集成测试会重开工程、核对运行文件，测量指针是否横移 **224 像素**、底座是否抬高 **36 像素**，有 FFmpeg 时再解码检查 120 帧。
 
-```sh
-python -B -m unittest discover -s tests -v
-python -B demo.py
-```
+GPT 的本机复验从**已经画好分件、设好关键形的输入**开始。用公开工具链重新构建，重开工程后，11 个运行文件与本次导出完全一致。再与当初验收的版本比较，10 个文件逐字节相同，编译后的模型文件有差异。420 帧中 16 个参数的读回全部一致。[查看画面对照、失败过程、耗时和限制。](docs/cases.zh-CN.md#gpt)
 
-第一条命令会在临时目录重建两份展示文件，与仓库内的版本逐字节比对。第二条重新生成 `docs/` 下的展示文件。
+换一位使用者、换一张陌生原画，从头独立完成制作，仍待验证。仓库提供工具与合成小样。角色画面仅展示 GPT 的成片节选和预览，其余案例只有文字。
 
-| 修正侧的转头进度 | 原始轨迹 RMS | 修正后 RMS |
-| ---: | ---: | ---: |
-| 0.25 | 3.7456% | 0.2050% |
-| 0.50 | 6.0811% | 0.4462% |
-| 0.75 | 3.0957% | 0.5433% |
+## 代码和实验
 
-RMS 是 9 个留出点的二维距离均方根，以初始网格宽度为单位。41 个姿势构成 40 段线性插值区间，修正后的最小有向面积比为 **0.645286**。拟合点和留出点来自同一个合成曲面。这些数据只能衡量本例的插值误差，不能推断真人观感或新角色的制作成功率。
+- [制作与回退](docs/build.zh-CN.md) · [绑定校验](turnrig/model.py) · [冻结输入](turnrig/bundle.py) · [编辑器适配](turnrig/compiler.py) · [原生回放](turnrig/player.py)
+- [耳颈和发根连接](docs/build.zh-CN.md#geometry) · [画面对比](turnrig/review.py) · [运行包检查](inspection/README.md)
+- [转头实验笔记](docs/engineering-notes.md)解释固定点和可见轮廓为什么会分开运动，以及怎样只修转头中段，同时保住正面和端点。
+- [运动与接触实验](controls/README.zh-CN.md) · [分支对白时钟](dialogue/README.md) · [从早期试作到今天](docs/cases.zh-CN.md#development-notes)
 
-## 仓库里有什么
+## 项目状态
 
-- [`turnlab.py`](turnlab.py) 将观测沿父子网格传递，拟合受约束的位移，检查过渡中是否翻折，并区分固定标记点和可见轮廓。
-- [`demo.py`](demo.py) 生成参考运动、拟合修正，再根据[模板](viewer.html.in)生成[离线交互页](docs/index.html)。
-- [回归测试](tests/test_turnlab.py) 包含一个反例，两个端点都完好，网格却在中途翻转。
-- [工程笔记](docs/engineering-notes.md) 记录如何定位问题、如何调用代码，以及怎样在新原画上验证整套方法。
+ANIMARE 全称为 *A Natural-language Interface for Model Authoring, Rigging and Evaluation*。项目独立开发，制作与工程有 AI 辅助。GPT 为非官方拟人案例，与 OpenAI、Live2D 或其他工具方无隶属或背书关系。
 
-## 公开范围
-
-这是为实验单独编写的实现，开发中有 AI 辅助，使用了已有的数学方法。仓库不含角色原画、实际绑定工程、编辑器接入代码、第三方源码或运行库。ANIMARE 是独立项目。
-
-源码公开供查阅。**目前没有授予开源许可。**
+源码公开供查阅，**目前没有授予开源许可**。仓库不包含第三方源码、SDK、运行库、角色原画、分件、角色模型或面捕记录。自研实现和外部工具各自负责的部分见[公开范围与依赖](docs/build.zh-CN.md#scope)。

@@ -26,3 +26,24 @@ Thumbs.db
 *.model3.json
 *.motion3.json
 *.zip
+
+# Local test runs and artist deliverables
+node_modules/
+*.psd2live
+*.vtube.json
+*.physics3.json
+*.pose3.json
+*.exp3.json
+*.cdi3.json
+*.png
+*.webp
+*.mp4
+*.mov
+*.gif
+*.jpg
+*.wav
+*.dll
+*.exe
+!docs/media/GPT.mp4
+!docs/media/GPT.gif
+!docs/media/GPT.jpg

@@ -94,4 +94,4 @@ This is a proposed evaluation of the full workflow. The published code covers th
 
 ## Provenance
 
-The questions came from portrait rigging work. The solver, midpoint function, interval checks and synthetic data were written independently for this experiment using established mathematics. No production assets, editor adapters or external implementations are included.
+The questions came from portrait rigging work. The solver, midpoint function, interval checks and synthetic data were written independently for this experiment using established mathematics. The lab runs without production assets, an editor or a runtime. See the separate [build guide](build.md) for the later authoring tools.

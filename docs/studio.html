@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>GPT · ANIMARE Studio</title>
+  <link rel="stylesheet" href="studio/view.css">
+  <script defer src="studio/view.js"></script>
+</head>
+<body>
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <defs>
+    <filter id="grade" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feComponentTransfer><feFuncR type="table"/><feFuncG type="table"/><feFuncB type="table"/></feComponentTransfer>
+    </filter>
+    <symbol id="triangle" viewBox="0 0 24 24"><path d="M6 4.8Q6 3 8 4L20 11Q21.5 12 20 13L8 20Q6 21 6 19Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 5v14m8-14v14" stroke-width="4"/></symbol>
+    <symbol id="step" viewBox="0 0 24 24"><path d="m7 6 8 6-8 6zm11 0v12"/></symbol>
+    <symbol id="resetIcon" viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 2 8M4 4v6h6"/></symbol>
+    <symbol id="split" viewBox="0 0 24 24"><path d="M12 2v20M8 5H4v14h4m8 0h4V5h-4"/></symbol>
+  </defs>
+</svg>
+<div class="wrapper">
+<header>
+  <span class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 25 14 3l12 22M6 17l12 3 3-7" stroke="currentColor" stroke-width="2.3" fill="none"/><circle cx="18" cy="20" r="3.5" fill="#d88734"/></svg>ANIMARE</span>
+  <span class="label">Studio</span>
+  <nav><a id="lab" href="index.html">Turn Lab ↗</a><button id="lang" type="button">简体中文</button></nav>
+</header>
+<main>
+  <section class="player" aria-label="GPT">
+    <div id="viewport">
+      <video id="video" playsinline muted loop preload="auto" poster="media/GPT.jpg" src="media/GPT.mp4"></video>
+      <button id="surface" type="button" aria-label="Play"></button>
+      <span class="overlay mono" id="mode">ORIGINAL</span>
+      <span class="overlay mono" id="scale">100%</span>
+      <p id="problem" hidden role="alert"></p>
+    </div>
+    <div class="transport">
+      <button type="button" class="play" id="play"><svg><use href="#triangle"/></svg></button>
+      <button type="button" id="prev"><svg><use href="#step"/></svg></button>
+      <button type="button" id="next"><svg><use href="#step"/></svg></button>
+      <input aria-label="Frame" id="head" class="seek" type="range" min="0" max="119" step="1" value="74">
+      <output for="head" class="mono" id="counter">075 / 120</output>
+      <select id="rate" aria-label="Speed"><option value="0.25">¼×</option><option value="0.5">½×</option><option value="1" selected>1×</option></select>
+    </div>
+  </section>
+  <section class="panel" aria-labelledby="title">
+    <div class="intro">
+      <p id="kicker" class="eyebrow">SINGLE-VIEW STUDY</p>
+      <div class="title"><h1 id="title">GPT</h1><span class="tag" id="fan">Unofficial portrait</span></div>
+      <p id="description">One illustration. A short turn to the right, rendered from an editable rig.</p>
+    </div>
+    <div class="chapters">
+      <h2 id="jump">Inspect a frame</h2>
+      <div class="options" id="stops">
+        <button data-frame="0">Front</button><button data-frame="21">Blink</button>
+        <button data-frame="59">Speech</button><button data-frame="74" aria-pressed="true">Turn</button>
+      </div>
+    </div>
+    <div class="looks">
+      <h2 id="light">Display lighting</h2>
+      <div class="options" id="filters">
+        <button data-preset="0" aria-pressed="true"><i></i><span>Original</span></button>
+        <button data-preset="1"><i></i><span>Morning</span></button>
+        <button data-preset="2"><i></i><span>Sunset</span></button>
+        <button data-preset="3"><i></i><span>Night</span></button>
+      </div>
+      <div class="control"><label for="exposure">Exposure</label><input type="range" min="-100" max="65" value="0" step="5" id="exposure"><output for="exposure" class="mono">0 EV</output></div>
+      <div class="control"><label for="temp">Warmth</label><input type="range" min="-100" max="100" value="0" step="1" id="temp"><output for="temp" class="mono">0</output></div>
+      <div class="control"><label for="zoom">Framing</label><input type="range" min="100" max="225" value="100" step="1" id="zoom"><output for="zoom" class="mono">100%</output></div>
+    </div>
+    <div class="tools">
+      <button type="button" id="compare" aria-pressed="false"><svg><use href="#split"/></svg><span>Compare light</span></button>
+      <button type="button" id="reset"><svg><use href="#resetIcon"/></svg><span>Reset</span></button>
+    </div>
+    <p class="note" id="note">This viewer uses finished video. Adjustments affect the whole frame.</p>
+  </section>
+</main>
+<footer><span id="credit">ANIMARE · 4 s · 30 fps · silent</span><a href="media/GPT.mp4" id="clip">Open the clip ↗</a></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "ANIMARE"
+  short_description: "Create or revise an editable Live2D portrait with local checks"
+  default_prompt: "Use $animare on my supplied illustration to make an editable Live2D portrait. Keep the original and a version I can roll back to."

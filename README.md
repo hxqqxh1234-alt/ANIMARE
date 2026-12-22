@@ -1,53 +1,46 @@
 # ANIMARE
 
-**A Natural-language Interface for Model Authoring, Rigging and Evaluation**
+[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [Build guide](docs/build.md) · [Case notes](docs/cases.md)
 
-[简体中文](README.zh-CN.md) · [Engineering notes](docs/engineering-notes.en.md) · [Download the experiment](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip)
+**Start with an illustration. Direct a rig through conversation.** ANIMARE is an experimental workflow for making editable Live2D® portraits with a coding agent. You supply the art, describe the performance and judge the result.
 
-**Experimental preview.** ANIMARE explores how someone without rigging experience could turn one illustration into a controllable Live2D® character through a conversation with GPT. The workflow may need additional views, art edits, specialist tools and human review. Independent end-to-end reproduction is still unverified.
+[![GPT, an unofficial portrait, looks right, blinks, speaks and returns to center. Four seconds of rendered model playback.](docs/media/GPT.gif)](docs/media/GPT.mp4)
 
-The first public component, **Portrait Turn Lab**, tests one part of that workflow. It runs offline on synthetic geometry. It has no chat interface, image import or model exporter.
+**GPT** · [Full-resolution clip](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [Still](docs/media/GPT.jpg) · 4 s · 30 fps · silent
 
-## Can we fix the middle of a turn without changing the ends?
+This excerpt comes from a working model made with a single front view. Watch where the eyes move just before the head follows. The artist supplied no side views for this trial. The turn is deliberately modest. Hair and ribbon motion in this clip is animated by curves. No live hair physics or face capture is shown.
 
-A portrait can look right facing forward and at full turn, yet look flat halfway through. If a new drawing tells us where the features should land at that angle, how can we use that information while preserving the poses that already work?
+## What can I try?
 
-The lab fits a correction to 16 observations at the midpoint of one side. The nine points below were kept out of the fit. Orange rings mark their targets. Blue dots show where the grid puts them.
+| You have | Start here |
+| --- | --- |
+| A browser | Unzip the repository and open [`docs/studio.html`](docs/studio.html). Step through the right turn, compare lighting, or zoom in. [`docs/index.html`](docs/index.html) opens the geometry lab. Both run offline. |
+| Python 3.10+ | Run `python -B -m inspection.demo` to find conflicting parameter writers, or `python -B -m dialogue.demo` to seek through a branching performance. Both use the standard library. |
+| Python and Pillow | Run `python -B beacon.py private/beacon`, then `python -B -m turnrig verify private/beacon/v01/input`. This generates a four-layer test instrument and checks its portable input. |
+| An agent and your own art | Open the checkout in a skills-aware coding environment. Use the [project skill](.agents/skills/animare/SKILL.md) with the [local tools](docs/build.md). The editor and optional renderer are separate installs. |
+| Node.js | Run `node controls/demo.mjs` for [motion, contact, tracking and speech controls](controls/README.md). |
 
-![At half turn, the blue dots move closer to the orange rings after fitting. Both panels use the same scale.](docs/comparison.svg)
+> Use $animare with the portrait I attached. Make a small right turn, blink and return to center. Keep the original. Show me a matched comparison before we widen the turn.
 
-## Try it
+The project skill gives the agent a production and revision procedure. The agent still has to decide where layers separate, reconstruct newly visible surfaces, write the drawing-specific rig and inspect the result. Missing evidence can call for more artwork. There is no general one-click converter here.
 
-1. Download and extract the [ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip). Open `docs/index.html` in a browser. The page is self-contained and includes English and Chinese.
-2. Compare **Halfway** with **Front**, **Other side** and **End**. The correction peaks halfway. At the protected poses both grids coincide.
-3. In the cross-section experiment, turn the section to 60°. Check which point makes the right edge and where the original marker went.
+## What is reproducible?
 
-To reproduce the numbers with Python 3.10 or newer, run these commands from the repository root. Only the standard library is needed.
+A synthetic instrument in [Beacon](beacon.py) exercises a nested rig, mask, opacity, expression and motion. The integration test reopens the project, checks its runtime files, measures a **224 px** horizontal sweep and **36 px** lift, then decodes 120 frames when FFmpeg is available.
 
-```sh
-python -B -m unittest discover -s tests -v
-python -B demo.py
-```
+For GPT, the public toolchain was tested locally on the **existing authored inputs**. Reopening the new build reproduced all 11 of its runtime files. Against the earlier accepted build, 10 of 11 matched byte for byte. The compiled model differed. The same 16 parameters read back identically through 420 frames. [See the pixel comparisons, failures, time accounting and limits.](docs/cases.md#gpt)
 
-The tests rebuild both display files in a temporary directory and compare their bytes with the checked-in versions. The second command regenerates those files in `docs/`.
+A new operator taking unfamiliar artwork all the way through production remains an open test. This repository publishes the tooling and small examples. The only character media are a finished excerpt and previews of GPT. All other case notes are text only.
 
-| Turn progress on the fitted side | Baseline RMS | Corrected RMS |
-| ---: | ---: | ---: |
-| 0.25 | 3.7456% | 0.2050% |
-| 0.50 | 6.0811% | 0.4462% |
-| 0.75 | 3.0957% | 0.5433% |
+## Explore the implementation
 
-RMS is the root mean square of the nine 2D distances, as a percentage of the initial grid width. The 41 poses define 40 linear intervals. Their minimum signed corner area ratio after correction is **0.645286**. The observations and probes share one synthetic field. These numbers measure interpolation in this example only. They tell us nothing about viewer preference or success rates on new characters.
+- [Authoring and recovery](docs/build.md) · [Rig validation](turnrig/model.py) · [Portable inputs](turnrig/bundle.py) · [Editor adapter](turnrig/compiler.py) · [Playback](turnrig/player.py)
+- [Ear, neck and hair attachment](docs/build.md#geometry) · [Image comparison](turnrig/review.py) · [Runtime inspection](inspection/README.md)
+- [Portrait Turn Lab](docs/engineering-notes.en.md) explains why a contour moves differently from a fixed landmark and how to correct a half-turn without disturbing its endpoints.
+- [Control experiments](controls/README.md) · [Dialogue clock](dialogue/README.md) · [What changed between cases](docs/cases.md#development-notes)
 
-## What the code does
+## Project status
 
-- [`turnlab.py`](turnlab.py) transfers observations through nested grids, fits regularized offsets and checks for folds between poses. It also distinguishes a tracked point from a changing silhouette.
-- [`demo.py`](demo.py) generates the reference motion, fits the correction and builds the [offline viewer](docs/index.html) from [its template](viewer.html.in).
-- [Tests](tests/test_turnlab.py) include a grid with two valid endpoints that flips partway through the motion.
-- [Engineering notes](docs/engineering-notes.en.md) explain how these problems arose, show a small Python example and outline a test on new artwork.
+ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is an independent, AI-assisted experiment. GPT is an unofficial personification. No affiliation or endorsement by OpenAI, Live2D or other tool makers is implied.
 
-## Scope and status
-
-The implementation was written specifically for this experiment with AI assistance. It uses established mathematical methods. The repository contains no character artwork, production rigs, editor integrations, third-party source code or runtimes. ANIMARE is an independent project.
-
-The source is public for inspection. **No open-source license has been granted.**
+The source is public for inspection. **No open-source license has been granted.** No third-party source code, SDK, runtime binary, original illustration, separated artwork, character model or tracking recording is included. See [scope and dependencies](docs/build.md#scope) for the boundary between the implementation and external tools.
