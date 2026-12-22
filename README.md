@@ -16,7 +16,7 @@ These results come from separate characters and local prototypes. Read the [case
 
 | Goal | Observed result |
 | --- | --- |
-| [Turn both ways and keep the expression](docs/cases.md#turns) | Five drawings guided the eye sockets, jaw and ears through both turns. The rig retained independent gaze, blinking, six expressions and hair physics. The creator accepted it after trying it in VTube Studio. |
+| [Turn both ways and keep the expression](docs/cases.md#turns) | Five drawings guided the eye sockets, jaw and ears through both turns. The rig retained independent gaze, blinking, six expressions and hair physics. |
 | [Keep ears, neck and long hair attached](docs/cases.md#attachments) | The ears drifted less at the same turn range. Across 2,268 poses, cases of upper-neck exposure beyond 1% of neck width fell from 100 to 0. Abrupt stops revealed how individual locks settled. |
 | [Direct the face and upper body](docs/cases.md#performance) | With a fixed opening and smile, the mouth could round or spread. A local rig could lean, shift weight and lift alternate shoulders. During one lean the chest ornament moved 26 px while the nose stayed still. |
 | [Review a performance in ANIMARE Studio](docs/cases.md#studio) | The local workbench supports free framing, synchronized views, frame stepping and saved camera positions. A lighting prototype separates the background, character lighting and final grade. |
@@ -49,6 +49,6 @@ Explore the code · [Turn geometry](docs/engineering-notes.en.md) · [Attachment
 
 ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is experimental. We have yet to test whether someone new to rigging can repeat the full workflow with unfamiliar artwork on another machine.
 
-**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private. Only the GPT excerpt and previews are shown. Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
+**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private.Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
 
 This is an independent project developed with AI assistance. GPT is an unofficial character study. No affiliation with or endorsement by OpenAI, Live2D or other tool makers is implied.
