@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [简体中文](cases.zh-CN.md) · [Build and verify](build.md)
 
-For the shape of a turn, start with [Afterglow](#turns). For long hair and upper-body motion, see [Pip](#attachments) and [Studio](#studio). If you have a single front view, jump to [GPT](#gpt).
+For the shape of a turn, start with [Afterglow](#turns). For long hair and upper-body motion, see [Pip](#attachments) and [Studio](#studio). If you have a single front view, jump to [GPT娘](#gpt).
 
 Each study covers a different stage of the project. **Creator acceptance** means the creator tried a version and chose to keep it. **Model measurements** use actual rigs with controlled inputs, which may be scripted. **Public examples** are available to run locally. Character projects remain private, so the examples cannot reproduce all the images discussed here.
 
@@ -79,7 +79,7 @@ Local variants of Pip 04 used scripted signals on real rigs to hold other condit
 | --- | --- |
 | Local authoring workbench | Pan and zoom, scrub two synchronized views, inspect the eyes, mouth and hair tips, and restore a saved pose, camera and time. Presets play back precomputed native mesh and physics results. Manual poses use interpolation. |
 | Local lighting experiment | Change the background, character exposure, ambient color, warmth, side light, rim light and full-frame grade independently. Save and import settings. Changing only the background left the character pixels intact in browser checks. |
-| [Public clip viewer](studio.html) | Seek, change speed, zoom and compare four full-frame looks on the 120-frame GPT clip. The background is baked in. A separate [shader](studio/actor.frag) requires an isolated character layer for character lighting. |
+| [Public clip viewer](studio.html) | Seek, change speed, zoom and compare four full-frame looks on the 120-frame GPT娘 clip. The background is baked in. A separate [shader](studio/actor.frag) requires an isolated character layer for character lighting. |
 
 The local workbench embeds private textures and motion data. The public viewer loads only the approved clip. A separate fine-line study compared higher sampling on stills while retaining the original motion output. Check for missing layers, edge transparency and positional drift before changing the sampling method.
 
@@ -96,13 +96,13 @@ Checks covered both branches, pausing, interruption, mid-line save and restore, 
 An early rig could blink, open its mouth and switch expressions. A later glance passed engineering checks and the creator still rejected the motion. Fast turns during live tracking also produced unintended blinks. Since then the project has recorded reopening a project, seeing the intended motion, getting the right live input and the creator’s visual judgment as separate outcomes.
 
 <a id="gpt"></a>
-## GPT · How far can one front view go?
+## GPT娘 · How far can one front view go?
 
 A coding agent separated, filled and rigged an unfamiliar drawing with no additional views. Version 6 played offline, but VTube Studio initially mapped only 8 of 16 channels. After corrections to the mappings, crop and mesh, the creator accepted the small turn, blink and mouth movement in version 9.
 
 [Right-turn still](media/GPT.jpg) · [Watch the right turn](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · After extracting the ZIP, open the [offline viewer](studio.html).
 
-The creator chose the stronger right turn for this excerpt. It preserves 120 consecutive frames at 30 fps from a 14-second offscreen model playback. It shows only one direction. No in-between frames were generated for the edit and no webcam feed was used. The original illustration came from a sticker. Only approved previews and an excerpt of the adapted model are shown. GPT is the name of this unofficial character study.
+The creator chose the stronger right turn for this excerpt. It preserves 120 consecutive frames at 30 fps from a 14-second offscreen model playback. It shows only one direction. No in-between frames were generated for the edit and no webcam feed was used. The original illustration came from a sticker. Only approved previews and an excerpt of the adapted model are shown. GPT娘 is the name of this unofficial character study.
 
 **Scope of this trial.** The ±18 yaw range is a control setting. An approximately 30° turn and a paired test with and without additional views remain open for this drawing. The hair and ribbon motion is keyed. This model has no physics groups. The hair physics studies above used other rigs.
 

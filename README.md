@@ -22,9 +22,9 @@ These results come from separate characters and local prototypes. Read the [case
 | [Review a performance in ANIMARE Studio](docs/cases.md#studio) | The local workbench supports free framing, synchronized views, frame stepping and saved camera positions. A lighting prototype separates the background, character lighting and final grade. |
 | [Stage interactive dialogue](docs/cases.md#dialogue) | Three browser performances of the same script supported branching, interruption, saving and restoring. The repository includes a timing example for this kind of scene. |
 
-## One front view · GPT
+## One front view · GPT娘
 
-[![GPT looks right, turns, blinks, opens her mouth and returns to center.](docs/media/GPT.gif)](docs/media/GPT.mp4)
+[![GPT娘 looks right, turns, blinks, opens her mouth and returns to center.](docs/media/GPT.gif)](docs/media/GPT.mp4)
 
 [Full-resolution clip](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [Still](docs/media/GPT.jpg) · [Case and rebuild results](docs/cases.md#gpt) · 4 s · 30 fps · silent
 
@@ -49,6 +49,6 @@ Explore the code · [Turn geometry](docs/engineering-notes.en.md) · [Attachment
 
 ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is experimental. We have yet to test whether someone new to rigging can repeat the full workflow with unfamiliar artwork on another machine.
 
-**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private.Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
+**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private. Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
 
-This is an independent project developed with AI assistance. GPT is an unofficial character study. No affiliation with or endorsement by OpenAI, Live2D or other tool makers is implied.
+This is an independent project developed with AI assistance. GPT娘 is an unofficial character study. No affiliation with or endorsement by OpenAI, Live2D or other tool makers is implied.

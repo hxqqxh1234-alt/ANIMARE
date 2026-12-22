@@ -16,15 +16,15 @@
 
 | 动作或场景 | 已经验证的效果 |
 | --- | --- |
-| [双向转头与表情](docs/cases.zh-CN.md#turns) | 用正面、左右中段和两端五张图调整眼窝、颌线和耳廓。保留独立视线、眨眼、六个表情及发束物理，作者在 VTube Studio 试用后接受了这个版本。 |
+| [双向转头与表情](docs/cases.zh-CN.md#turns) | 用正面、左右中段和两端五张图调整眼窝、颌线和耳廓。保留独立视线、眨眼、六个表情及发束物理。 |
 | [耳朵、颈部和长发](docs/cases.zh-CN.md#attachments) | 保持转幅，减少耳根滑动。在 2,268 组姿势中，颈顶外露超过颈宽 1% 的情况从 100 组减至 0 组。急停时可以看到不同发束先后回落。 |
 | [眼口与上半身](docs/cases.zh-CN.md#performance) | 开口和笑容不变时，嘴唇还能收圆或横展。扩展模型可倾身、转移重心和交替提肩。一次定头倾身中，胸花移动约 26 px，鼻尖保持不动。 |
 | [ANIMARE Studio](docs/cases.zh-CN.md#studio) | 本机工作台支持自由取景、双窗同步、逐帧检查和恢复机位。光色试验可以分开调整背景、角色受光与整幅滤镜。 |
 | [互动立绘](docs/cases.zh-CN.md#dialogue) | 用同一段对白做了三版浏览器演出，能停在选择处、换分支、打断和读档。仓库提供分支对白的时间轴样例。 |
 
-## 单图案例 · GPT
+## 单图案例 · GPT娘
 
-[![GPT 先看向右侧，接着转头、眨眼、开口，再回正。](docs/media/GPT.gif)](docs/media/GPT.mp4)
+[![GPT娘先看向右侧，接着转头、眨眼、开口，再回正。](docs/media/GPT.gif)](docs/media/GPT.mp4)
 
 [高清片段](https://raw.githubusercontent.com/hxqqxh1234-alt/ANIMARE/main/docs/media/GPT.mp4) · [右转定格](docs/media/GPT.jpg) · [案例与重建结果](docs/cases.zh-CN.md#gpt) · 4 秒 · 30 fps · 无声
 
@@ -49,6 +49,6 @@
 
 ANIMARE 全称为 *A Natural-language Interface for Model Authoring, Rigging and Evaluation*。目前处于实验阶段。换一位没有绑定经验的使用者，换一台机器和一张陌生原画，能否稳定复现仍待验证。
 
-**源码公开供查阅，尚未授予开源许可。** 公开仓库包含制作工具、实验和样例。完整本机 Studio 和角色工程留在本机。角色媒体仅限 GPT 成片节选与预览，其余案例只有文字。仓库不含角色原画、分件、模型、面捕记录、第三方源码、SDK 或运行库。
+**源码公开供查阅，尚未授予开源许可。** 公开仓库包含制作工具、实验和样例。完整本机 Studio 和角色工程留在本机。其余角色仅以文字介绍。仓库不含角色原画、分件、模型、面捕记录、第三方源码、SDK 或运行库。
 
-项目独立开发，制作与工程有 AI 辅助。GPT 为非官方拟人案例，与 OpenAI、Live2D 及其他工具方无隶属或背书关系。
+项目独立开发，制作与工程有 AI 辅助。GPT娘为非官方拟人案例，与 OpenAI、Live2D 及其他工具方无隶属或背书关系。
