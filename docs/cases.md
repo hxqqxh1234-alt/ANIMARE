@@ -1,6 +1,6 @@
 # What ANIMARE has demonstrated
 
-[Home](../README.md) · [简体中文](cases.zh-CN.md) · [Build and verify](build.md)
+[Home](../README.md) · [简体中文](cases.zh-CN.md) · [Build and verify](build.md) · [Layer experiments and recent findings](research.md)
 
 For the shape of a turn, start with [Afterglow](#turns). For long hair and upper-body motion, see [Pip](#attachments) and [Studio](#studio). If you have a single front view, jump to [GPT娘](#gpt).
 

@@ -1,0 +1,311 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>Layer motion review · ANIMARE</title>
+<style>
+*{box-sizing:border-box}
+:root{font:15px/1.55 system-ui,"Microsoft YaHei UI","PingFang SC",sans-serif;color:#203742;background:#f2f3f1;--line:#d2dcd9;--green:#006554;--ink:#123645}
+body{margin:0}a{color:var(--green)}button,select{font:inherit;font-size:14px;color:inherit;background:white;cursor:pointer;border:1px solid var(--line);padding:6px 12px;border-radius:6px}
+button:hover,select:hover{border-color:var(--green)}button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #db8d3e;outline-offset:2px}
+main{max-width:1480px;margin:0 auto;padding:24px clamp(12px,3vw,44px) 48px}
+header,nav,.line,#tools,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+h1,h2,p,h3,figure{margin:0}h1{font-size:clamp(22px,3vw,30px);letter-spacing:.02em}h2{font-size:20px}h3{font-size:15px}
+small,.note{font-size:13px;color:#49626a}b{color:var(--green)}header b{font:bold 12px Arial;letter-spacing:.15em}
+#stats{display:flex;flex-wrap:wrap;gap:12px 24px;margin:18px 0 15px}#stats strong{font-size:23px;margin-left:6px}
+.grid{display:grid;grid-template-columns:226px minmax(0,1fr);gap:18px}
+aside,.panel{min-width:0;background:#fff;border:1px solid var(--line);border-radius:12px}
+aside{padding:10px;align-self:start}#filter{width:100%}
+#list{margin-top:7px;max-height:76vh;overflow:auto}
+#list button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;padding:9px 8px;text-align:left;border:none;border-bottom:1px solid #e8eeed;border-radius:4px;overflow-wrap:anywhere}
+#list small{flex-shrink:0;font-size:12px}#list [aria-pressed=true] small{color:#fbefdb}
+[data-mode=blocked],[data-mode=inspect],.warn{color:#a7441a}
+[data-mode=handoff]{color:#006554}.panel{padding:clamp(12px,2vw,22px);overflow-wrap:anywhere}
+.line{justify-content:space-between;align-items:baseline}#tools{justify-content:space-between;margin:10px 0}
+#extra{display:flex;flex-wrap:wrap;gap:6px}
+#panes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px}
+figcaption{padding:6px 0;font-weight:600}
+.shot{position:relative;overflow:auto;height:clamp(220px,46vh,510px);display:grid;place-items:safe center;background:repeating-conic-gradient(#dae2e4 0 25%,#edf0f2 0 50%) 0/20px 20px;border-radius:8px}
+.shot canvas{display:block}#panes.dark .shot{background:#181818}#panes.light .shot{background:#f0f0f0}
+figure a{color:inherit;text-decoration:none}#cue{margin-top:14px;background:#eef6f4;border-left:4px solid #2d756d;border-radius:3px;padding:11px 15px}
+#issues,.warn{margin-top:8px}#issues:empty{display:none}
+#files{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;margin:10px 0}
+details{margin-top:12px;border-top:1px solid var(--line);padding-top:12px;overflow-wrap:anywhere}
+summary{cursor:pointer;font-weight:600}pre{overflow:auto;max-height:300px;background:#f5f7f6;padding:12px;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.ledger{background:#fff;border-radius:8px;padding:10px 18px}.ledger p{margin:8px 0}.ledger a{margin-right:12px}
+footer{margin-top:14px}
+header nav{gap:16px}#guide{background:#123645;color:white;border-radius:9px;padding:12px 16px;margin-top:15px}
+#guide strong{color:#ffd38b}#guide:not([hidden]){display:flex;align-items:center;gap:10px 24px;flex-wrap:wrap}
+#guide p{flex:1 1 295px}#guide nav{gap:6px}
+#guide button{color:#fff;background:#1d4759;border:1px solid #699099;font-weight:500;padding:5px 10px}
+#guide button:hover,#guide button[aria-pressed=true]{color:#122d36;background:#ffd38b;border-color:#ffd38b}
+#guide button:focus-visible{outline-color:white}
+#neutral{margin:.7em 0 0;overflow-wrap:anywhere}#neutral a{margin-right:1em}
+#stats{font-size:14px;margin:8px 0 12px}#stats strong{font-size:20px}
+#panes .shot{height:clamp(238px,38vh,406px)}.shot canvas{max-width:none}
+#title{overflow-wrap:anywhere}#layers,figcaption,#cue,#issues{overflow-wrap:anywhere}
+#list button{gap:8px}#list small{align-self:center}#tools nav{gap:4px}
+#paper,#zoom,header nav{max-width:100%}
+@media(max-width:690px){#panes .shot{height:180px}#panes{grid-template-columns:minmax(0,1fr)}header nav{gap:12px}#guide{font-size:14px}}
+
+@media(max-width:880px){.grid{grid-template-columns:minmax(0,1fr);gap:10px}aside{display:grid;grid-template-columns:minmax(90px,1fr) minmax(0,2fr);gap:8px}#list,#filter{min-width:0;margin:0}#list select{width:100%}#stats{gap:4px 12px;font-size:13px}#stats strong{font-size:18px}}
+@media(max-width:480px){button,select{padding:5px 8px;font-size:13px}.shot{height:225px}main{padding:12px 10px 24px}#tools nav{gap:5px}#tools{margin:8px 0}.grid{gap:8px}}
+</style>
+<main>
+<header><div><b>ANIMARE　/　LAYER LAB</b><h1 id="heading"></h1></div>
+<nav><span id="report"></span><button type="button" id="lang"></button></nav></header>
+<p id="scale" class="note"></p>
+<div id="guide" hidden></div>
+<div id="neutral"></div>
+<div id="stats"></div>
+<section class="grid">
+<aside><select id="filter"></select><div id="list"></div></aside>
+<article class="panel">
+<div class="line"><h2 id="title"></h2><b id="tag"></b></div>
+<div class="note" id="layers"></div>
+<div id="tools"><nav id="poses"></nav><div id="extra">
+<select id="zoom"></select>
+<select id="paper"></select>
+</div></div>
+<div id="panes"></div>
+<div id="cue" aria-live="polite"></div>
+<p id="issues" class="warn"></p>
+<div id="files"></div>
+<details><summary id="details"></summary><pre id="raw"></pre></details>
+</article>
+</section>
+<details class="ledger" id="paint"><summary id="paintTitle"></summary><div id="paints"></div></details>
+<details class="ledger" id="fail"><summary id="failTitle"></summary><div id="errors"></div></details>
+<footer class="note" id="footer"></footer>
+</main>
+<script type="application/json" id="assets">{}</script>
+<script type="application/json" id="data">__SPLIT_DATA__</script>
+<script>
+'use strict';
+const R=JSON.parse(document.getElementById('data').textContent);
+const $=id=>document.getElementById(id), E=(tag,label)=>{const e=document.createElement(tag);if(label!==undefined)e.textContent=label;return e};
+function opt(to,value,label){const o=E('option',label);o.value=value;to.append(o)}
+const zh=(new URLSearchParams(location.search).get('lang')||navigator.language).toLowerCase().startsWith('zh');
+const t=(en,cn)=>zh?cn:en;
+document.documentElement.lang=t('en','zh-CN');
+const assets=JSON.parse($('assets').textContent), demo=!!assets['canvas.png'];
+const source=path=>assets[path]||path;
+function anchor(path,label){
+ const a=E('a',label);
+ if(demo){
+  a.download=path.replaceAll('/','-');
+  a.href=path==='report.json'?'data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(R,null,2)):source(path);
+ }else a.href=path;
+ return a
+}
+$('heading').textContent=t('Layer motion review','拆件运动复核');
+document.title=$('heading').textContent+' · ANIMARE';
+$('lang').textContent=t('简体中文','English');
+$('lang').onclick=()=>{
+ const url=new URL(location.href);
+ url.searchParams.set('lang',t('zh','en'));
+ url.hash=new URLSearchParams({action:key,pose,mode:$('zoom').value,paper:$('paper').value});
+ location.replace(url);
+};
+$('report').append(anchor('report.json',demo?t('Save report','保存报告'):t('Full report ↗','查看报告 ↗')));
+for(const [id,name] of Object.entries({filter:t('Filter actions','筛选动作'),poses:t('Pose','姿态'),zoom:t('View','查看范围'),paper:t('Background','底色')})){
+ $(id).setAttribute('aria-label',name)
+}
+opt($('paper'),'',t('Checkerboard','方格底'));
+opt($('paper'),'light',t('Light','亮底'));
+opt($('paper'),'dark',t('Dark','暗底'));
+$('details').textContent=t('Layer ownership, sample regions and coordinates','查看归属、取样范围和坐标');
+$('paintTitle').textContent=t('Colour samples and unfilled areas','取色许可与待处理项');
+$('failTitle').textContent=t('Blocking errors and changes to the plan','硬约束与计划变动');
+$('footer').textContent=t('These are static translations in the exported layer order. Check the result at its intended size. Display scores use light and dark backgrounds. Inspect hidden surfaces and test the rig separately.','按导出层序做静态平移。请按实际观看尺寸看整图，显示差异取浅暗两种底色。补底是否合理、实模动作是否自然仍须另验。');
+const tags={blocked:t('Fix','需修正'),inspect:t('Inspect','优先看'),plan:t('Check plan','核对计划'),glance:t('Quick look','整图快看'),first:t('First look','首次看图'),handoff:t('Fine detail','留给人工'),unchanged:t('Unchanged','动作无变化')};
+const poses={P:t('Forward','正向'),N:t('Reverse','反向'),off:t('Remove','撤下'),rest:t('Rest','原位')};
+const tips=zh?{'primary-opening-changed':'主体开口改变','primary-shape-change':'主体轮廓改变','previous-disappeared':'旧稿主件移出可见区','disappeared':'主件移出可见区','occluded':'移后主件被完全遮住','opening-changed':'开口结构改变','support-misses-motion':'承诺的底面没覆盖实际移开处','withdrawal-invisible':'撤下看不到变化','motion-unobservable':'没有可见位移','primary-not-visible':'主件缺少可见实色区域','previous-not-visible':'旧版动件覆盖不足','independent-shape-change':'独件轮廓发生变化','commitment-changed':'原先的承诺范围发生变化','receivers-unspecified':'尚未指定露出对象','receiver-not-exposed':'未看到指定底面','receiver-changed':'两稿中露出的承接层不同','receiver-one-sided':'仅单向露出指定底面','receiver-misses-motion':'全撤才见指定底面','new-gap':'新露出透明缝隙','scope-misses-motion':'检查区漏掉位移','scope-other-layer':'检查区未露出指定层','scope-one-sided':'检查区只涉及一个方向','visible-rest-change':'原位也有明显变化','clip-dependent':'未随动的剪贴子件'}:{};
+const keys=Object.keys(R.actions), prior=!!R.inputs.previous;
+const ranking=k=>Object.keys(tags).indexOf(R.actions[k].route);
+const label=k=>demo&&zh?({Buckle:'扣环',Stud:'小钉',Together:'两件合动'})[k]||k:(Object.hasOwn(R.plan.actions,k)&&R.plan.actions[k].label||k);
+const priority=k=>Math.max(...Object.values(R.actions[k].poses).map(p=>p.display?.visible.windowMass||0));
+keys.sort((a,b)=>ranking(a)-ranking(b)||priority(b)-priority(a));
+let key=keys[0], pose='P', version=0;
+const modes=zh?{context:'整图适配',view:'观看比例',whole:'整个动件',restricted:'移开区变化',raw:'全域变化',gradient:'高反差底面',display:'屏幕热点',lost:'删去的边界',watch:'移开区与检查区'}:
+ {context:'Full canvas',view:'Viewing scale',whole:'Moving group',restricted:'Revealed detail',raw:'Largest change',gradient:'High contrast',display:'Display hotspot',lost:'Lost coverage',watch:'Review masks'};
+$('scale').textContent=t('Canvas ','画布 ')+R.plan.canvas.join(' × ')+(R.plan.view?t('  ·  View ','  ·  观看 ')+R.plan.view.join(' × '):t('  ·  View size unknown','  ·  观看尺寸未定'));
+$('neutral').append(E('strong',t('Differences from source at rest　','原位与原稿的差异　')));
+for(const [id,prefix,caption] of [['previous','old-',t('Before','改前')],['current','',prior?t('After','改后'):t('Current','本版')]]){
+ const row=R.neutral[id];
+ if(row)$('neutral').append(anchor(prefix+'difference.png',caption+' · '+fmt(row.pixels)+t(' px',' 点')))
+}
+opt($('filter'),'',t('All actions · ','全部动作 · ')+keys.length);
+for(const [tag,label] of Object.entries(tags)){
+ const n=keys.filter(k=>R.actions[k].route===tag).length;
+ if(!n)continue;
+ const s=E('span',label+' ');s.append(E('strong',String(n)));$('stats').append(s);
+ opt($('filter'),tag,label+' · '+n);
+}
+function button(label,active,run){const b=E('button',label);b.type='button';b.setAttribute('aria-pressed',String(active));b.onclick=run;return b}
+const narrow=matchMedia('(max-width:880px)');
+function list(){
+ const choices=keys.filter(k=>!$('filter').value||R.actions[k].route===$('filter').value);
+ if(!choices.includes(key))key=choices[0];
+ $('list').replaceChildren();
+ if(narrow.matches){
+  const sel=E('select');sel.setAttribute('aria-label',t('Select action','选择动作'));
+  for(const k of choices)opt(sel,k,label(k)+' · '+tags[R.actions[k].route]);
+  sel.value=key;sel.onchange=()=>{key=sel.value;choose()};$('list').append(sel)
+ }else{
+  for(const k of choices){
+   const b=button(label(k),k===key,()=>{key=k;list();choose()}), s=E('small',tags[R.actions[k].route]);
+   s.dataset.mode=R.actions[k].route;b.dataset.action=k;b.append(s);$('list').append(b)
+  }
+ }
+}
+function choose(){
+ const a=R.actions[key], list=Object.keys(a.poses);
+ list.sort((p,q)=>(p==='off')-(q==='off')||(a.poses[q].display?.visible.windowMass||0)-(a.poses[p].display?.visible.windowMass||0));
+ pose=list[0];draw()
+}
+function fmt(n){return n.toLocaleString(document.documentElement.lang,{maximumFractionDigits:1})}
+function showPane(name,src,rect,box,kind,pass){
+ const fig=E('figure'), cap=E('figcaption'), shot=E('div'), c=E('canvas');
+ cap.append(anchor(src,name+(demo?' ↓':' ↗')));shot.className='shot';shot.append(c);fig.append(cap,shot);$('panes').append(fig);
+ const img=new Image(), full=kind==='context'||kind==='view';
+ const base=full?new Image():null;
+ c.setAttribute('aria-label',name);
+ const show=()=>{
+  if(!img.complete||!img.naturalWidth||(full&&(!base.complete||!base.naturalWidth)))return;
+  if(pass!==version)return;
+  const [x,y,r,b]=rect, w=r-x,h=b-y;
+  const scale=Math.min((shot.clientWidth-2)/w,(shot.clientHeight-2)/h);
+  const grid=kind==='view'?box.map((v,i)=>Math[i<2?'floor':'ceil'](v*R.plan.view[i%2]/R.plan.canvas[i%2])):null;
+  const dx=grid?grid[2]-grid[0]:Math.max(1,Math.round(w*scale)),dy=grid?grid[3]-grid[1]:Math.max(1,Math.round(h*scale));
+  c.width=dx;c.height=dy;
+  const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=!!grid||scale<2;ctx.imageSmoothingQuality='high';
+  if(full){
+   const plate=E('canvas');plate.width=R.plan.canvas[0];plate.height=R.plan.canvas[1];
+   const local=plate.getContext('2d');
+   local.drawImage(base,0,0);
+   local.clearRect(box[0],box[1],box[2]-box[0],box[3]-box[1]);
+   local.drawImage(img,box[0],box[1]);
+   if(grid)ctx.drawImage(plate,-grid[0],-grid[1],...R.plan.view);
+   else ctx.drawImage(plate,0,0,dx,dy);
+   plate.width=plate.height=1;
+  }else ctx.drawImage(img,x-box[0],y-box[1],w,h,0,0,dx,dy);
+  c.dataset.loaded=src;
+ };
+ img.onerror=()=>{if(pass===version)shot.textContent=t('Could not read ','未能读取 ')+src};
+ img.onload=show;
+ if(full){base.onload=show;base.onerror=img.onerror;base.src=source(src.includes('/old-')?'old-canvas.png':'canvas.png')}
+ img.src=source(src);
+}
+function draw(){
+ const a=R.actions[key], folder=a.folder+'/', pass=++version;
+ $('title').textContent=label(key);$('title').dataset.key=key;
+ $('tag').textContent=tags[a.route];$('tag').dataset.mode=a.route;
+ $('layers').textContent=t('Layers　','本组　')+a.layers.join(' · ')+(a.previousLayers?t('　　　Before　','　　　改前　')+a.previousLayers.join(' · '):'');
+ $('poses').replaceChildren();
+ for(const k of ['rest',...Object.keys(a.poses)]){
+  $('poses').append(button(poses[k],pose===k,()=>{pose=k;draw()}))
+ }
+ const p=a.poses[pose], points=p?.display?.visible;
+ const focus=obj=>obj&&(obj['64']||Object.values(obj)[0]);
+ const rects={context:[0,0,...R.plan.canvas],view:R.plan.view&&a.bounds,whole:a.bounds,restricted:focus(p?.delta?.restricted),raw:focus(p?.delta?.raw),
+    gradient:focus(p?.gradient),display:points?.sourceBox,lost:a.lost?.box,watch:p?.reviewMask&&a.bounds};
+ if(demo&&key==='Buckle'){
+  // Same source rectangle for both versions and all poses in the synthetic fixture.
+  modes.stripe=t('Stripe close-up','金线特写');
+  rects.stripe=[180,161,288,237]
+ }
+ const z=$('zoom'),last=z.value; z.replaceChildren();
+ for(const [k,v] of Object.entries(rects))if(v)opt(z,k,modes[k]);
+ if(rects[last])z.value=last;
+ if(demo)for(const button of $('guide').querySelectorAll('button')){
+  const d=button.dataset;
+  button.setAttribute('aria-pressed',String(key===d.key&&pose===d.pose&&z.value===d.zoom))
+ }
+ const rect=rects[z.value], [l,t0,r,b]=rect;
+ $('panes').replaceChildren();$('panes').className=$('paper').value;
+ if(z.value==='watch'){
+  showPane(prior?t('Revealed in either version','两版实际移开区并集'):t('Released area','实测移开区'),folder+pose+(prior?'-both-released.png':'-released.png'),rect,a.bounds,z.value,pass);
+  showPane(t('With planned review area','另含计划检查区'),folder+p.reviewMask.file,rect,a.bounds,z.value,pass);
+ }else{
+  if(prior)showPane(t('Before · ','改前 · ')+poses[pose],folder+'old-'+pose+'.png',rect,a.bounds,z.value,pass);
+  else if(pose!=='rest')showPane(poses.rest,folder+'rest.png',rect,a.bounds,z.value,pass);
+  showPane((prior?t('After · ','改后 · '):t('Current · ','本版 · '))+poses[pose],folder+pose+'.png',rect,a.bounds,z.value,pass);
+ }
+ const text=[];
+ if(p){
+  const shift=Object.entries(a.controls.move).map(([k,v])=>v===null?k+t(' removed',' 撤下'):k+' ('+v.map(n=>n*(pose==='P'?1:-1)).join(', ')+')').join('　');
+  text.push(pose==='off'?t('Group removed. Look for missing material or stray lines.','整组撤下，检查承接面和残留线条。'):t('Shift in pixels　','位移（像素）　')+shift);
+  if(p.delta)text.push(t('Changed motion pixels · ','两版运动差异点数 · ')+fmt(p.delta.changed)+t('　In either revealed area · ','　其中位于任一版移开区 · ')+fmt(p.delta.changedAtReveal));
+  if(points)text.push((prior?t('Change between versions','两版动作变化'):t('Change from rest','本版动作相对原位'))+t('　Display peak ','　屏幕峰值 ')+fmt(points.peak)+t('　·　Display pixels ≥ 8　','　·　差值 ≥ 8 的屏幕像素 ')+fmt(points.area8));
+  text.push(t('Coverage decreased · ','覆盖减少 · ')+fmt(p.ownership.released)+t('　Fully released · ','　其中完全移开 · ')+fmt(p.ownership.fullyReleased));
+  if(z.value==='watch')text.push(t('White marks the review area. Extra pixels from the plan · ','白色表示检查范围。计划检查区额外保留 ')+fmt(p.contextOnly)+t('. This mask does not authorize painting or sampling.',' 点，不据此扩画或取色。'));
+  if(p.receiverChanged)text.push(t('Changed backing layer at the same position　','同一位置露出的承接层发生变化　')+Object.entries(p.receiverChanged).map(([k,v])=>k+' '+fmt(v.pixels)).join('　'));
+  if(Object.keys(p.ownership.assigned).length)text.push(t('Revealed layers　','主件移开后露出的承接层　')+Object.entries(p.ownership.assigned).map(([k,n])=>k+' '+fmt(n)).join('　'));
+ }else{
+  text.push(a.returnExact?t('Returning the pieces reproduced the resting composite exactly.','回到原位重新叠加，逐像素核对一致。'):t('The return differs from rest.','回中和原位有变化。'));
+ }
+ if(a.holes)text.push(t('Lost pixels at rest · ','原位动组减少点数 · ')+fmt(a.lost.pixels)+t('　New unmatched holes · ','　新增未匹配闭孔 · ')+a.holes.current.unmatched.count+t('　Enclosed pixels · ','　围住点数 · ')+fmt(a.holes.current.unmatched.pixels));
+ if(a.route==='plan')text.push(t('Check the intended motion and backing layers before editing.','先核实动作与承接范围，当前提示不要求返工画面。'));
+ if(a.route==='glance')text.push(t('Check the whole motion at its usual size.','先看常用大小与完整动作。画面干净即可，细节交由人工判断。'));
+ if(a.route==='handoff')text.push(t('Below the review thresholds at this size. Decide by eye whether to refine it.','此版变化低于复核提示线。保留给人工决定是否细修。'));
+ text.push(t('Source area　','原图范围　')+'('+l+', '+t0+') – ('+r+', '+b+')　·　'+(r-l)+' × '+(b-t0));
+ $('cue').replaceChildren(...text.map(v=>E('p',v)));
+ $('issues').textContent=[...a.reasons.map(q=>{const [k,...more]=q.split('/');return [tips[k]||k.replaceAll('-',' '),...more].join(' · ')}), ...a.blockers].join('　/　');
+ const links=$('files'); links.replaceChildren(anchor(folder+pose+'-alpha.png',t('Current alpha','本版独件 Alpha')),anchor(folder+'off-owners.png',t('Layer IDs after removal','撤件后层号图')));
+ links.append(anchor('canvas.png',t('Current composite','本版原位全图')));
+ if(prior)links.append(anchor('old-canvas.png',t('Previous composite','旧版原位全图')),anchor(folder+'old-'+pose+'-alpha.png',t('Previous alpha','旧版独件 Alpha')),anchor(folder+'lost.png',t('Lost coverage','本版减少的范围')));
+ if(p)links.append(anchor(folder+pose+'-released.png',t('Revealed area','本版移开区')));
+ if(p&&prior)links.append(anchor(folder+pose+'-both-released.png',t('Both revealed areas','两版移开区并集')));
+ if(p?.reviewMask)links.append(anchor(folder+p.reviewMask.file,t('Including planned area','含计划检查区')));
+ if(a.supports)links.append(anchor(folder+'support.png',t('Required support','指定底面')));
+ $('raw').textContent=JSON.stringify({controls:a.controls,checks:a.checks,pose:p,holes:a.holes,owners:['∅',...R.layers]},null,2)
+}
+$('filter').onchange=()=>{list();choose()};
+$('zoom').onchange=draw;$('paper').onchange=draw;
+for(const [id,p] of Object.entries(R.paint)){
+ const row=E('p',id+'　'+p.layer+t('　Candidates ','　允许候选 ')+p.allowed+t('　Permitted ','　许可 ')+p.samples+t('　Pending ','　待处理 ')+p.pending+'　');
+ if(p.previousVeto?.pixels)row.append(t('Also excluded by previous version · ','旧稿另排除 · ')+fmt(p.previousVeto.pixels)+'　');
+ if(p.declaration==='not-provided')row.append(t('Actual samples undeclared　','未声明实际取样　'));
+ else row.append(t('Declared ','申报 ')+fmt(p.declaration.pixels)+t('　Outside permitted area ','　越界 ')+fmt(p.declaration.outside.pixels)+'　');
+ for(const [type,n] of [['samples',t('Permitted mask','许可蒙版')],['pending',t('Unreachable','无样本目标')],['repair',t('Requested repair','请求范围')]])row.append(anchor(p.output[type].file,n));
+ $('paints').append(row)
+}
+if(!Object.keys(R.paint).length)$('paints').textContent=t('No paint requests.','本次没有提交取色作业。');
+$('errors').textContent=R.blockers.join('　/　');
+for(const [k,v] of Object.entries(R.alerts))if(!k.startsWith('action/'))$('errors').append(E('p',k+'　'+JSON.stringify(v)));
+if(!$('errors').textContent)$('errors').textContent=t('No blocking errors or plan changes.','本次没有硬约束拦截或计划变化。');
+else $('fail').open=true;
+let timer;window.onresize=()=>{clearTimeout(timer);timer=setTimeout(()=>{list();draw()},130)};
+function loadChoice(){
+ const args=new URLSearchParams(location.hash.slice(1));
+ const k=args.get('action'), p=args.get('pose'), z=args.get('mode');
+ if(k&&keys.includes(k)){key=k;$('filter').value=''}
+ if(['','light','dark'].includes(args.get('paper')))$('paper').value=args.get('paper');
+ list();choose();
+ if(p==='rest'||Object.hasOwn(R.actions[key].poses,p)){pose=p;draw()}
+ if(z&&[...$('zoom').options].some(o=>o.value===z)){$('zoom').value=z;draw()}
+}
+if(demo){
+ const guide=$('guide');
+ guide.hidden=false;
+ const guideText=E('p'), nav=E('nav');
+ guideText.append(E('strong',t('Follow the gold stripe. ','看扣环左侧的金线。')));
+ guideText.append(t('Both versions match at rest. Move the buckle and look just to its left.','两版原位都能拼回原稿。挪开扣环，看看金线在哪里断开。'));
+ guide.append(guideText,nav);
+ for(const [label,k,p,z] of [[t('At rest','原位'),'Buckle','rest','context'],[t('Move','移开'),'Buckle','P','context'],[t('Zoom in','放大断处'),'Buckle','P','stripe'],[t('Remove','撤下'),'Buckle','off','whole'],[t('Compare the stud','看小钉'),'Stud','N','view']]){
+  const b=E('button',label);
+  Object.assign(b.dataset,{key:k,pose:p,zoom:z});
+  b.onclick=()=>{
+   const hash='#'+new URLSearchParams({action:k,pose:p,mode:z});
+   if(location.hash===hash)loadChoice();else location.hash=hash
+  };
+  nav.append(b)
+ }
+}
+window.addEventListener('hashchange',loadChoice);loadChoice()
+</script>
+</html>

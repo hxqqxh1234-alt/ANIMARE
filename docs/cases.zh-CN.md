@@ -1,6 +1,6 @@
 # 从角色制作到演出，ANIMARE 验证了什么
 
-[中文首页](../README.zh-CN.md) · [English](cases.md) · [搭建与复验](build.zh-CN.md)
+[中文首页](../README.zh-CN.md) · [English](cases.md) · [搭建与复验](build.zh-CN.md) · [拆件实验与近期研究](research.zh-CN.md)
 
 如果你关心转头的自然度，先看 [Afterglow](#turns)。如果你关心长发和身体怎样跟着动，先看 [Pip](#attachments) 和 [Studio](#studio)。如果你手边只有一张正面图，直接看 [GPT娘](#gpt)。
 

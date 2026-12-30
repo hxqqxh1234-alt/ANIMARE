@@ -6,7 +6,7 @@
 
 ## 1. 只用 Python 验证输入
 
-以下命令在仓库根目录用 PowerShell 运行。每轮使用新案例目录。本机验证环境为 Windows、64 位 Python 3.10.11。[依赖文件](../requirements.txt)固定了制作和图像检查用的 Pillow 与 NumPy 版本。早期转头实验、运行声明检查和对白小样只需 Python 标准库。
+以下命令在仓库根目录用 PowerShell 运行。每轮使用新案例目录。本机验证环境为 Windows、64 位 Python 3.10.11。[依赖文件](../requirements.txt)固定了 Pillow、NumPy 和 OpenCV 版本。早期转头实验、运行声明检查和对白小样只需 Python 标准库。
 
 ```powershell
 python -m venv .venv
@@ -15,6 +15,8 @@ $py = '.\.venv\Scripts\python.exe'
 $tool = '.agents/skills/animare/scripts'
 & $py -B "$tool/flow.py" doctor
 ```
+
+如果只做[拆件与运动复核](layers.zh-CN.md)，依赖装到这里就够了。运行 `& $py -B -m tools.split_example private/split`，打开 `private/split/review/index.html`。这条流程在 CPU 上读取运动计划和 PNG 裁片。下面的 Beacon 另用绑定布局。
 
 ```powershell
 $case = 'private/beacon'

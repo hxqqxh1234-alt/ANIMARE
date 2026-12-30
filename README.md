@@ -1,8 +1,20 @@
 # ANIMARE
 
-[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [Build guide](docs/build.md) · [Characters and experiments](docs/cases.md)
+[简体中文](README.zh-CN.md) · [Download ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [Build guide](docs/build.md) · [Characters and experiments](docs/cases.md) · [Commit feed (Atom)](https://github.com/hxqqxh1234-alt/ANIMARE/commits/main.atom)
 
 **Create and revise an editable Live2D® portrait through conversation, starting with one illustration.** ANIMARE aims to help people with no rigging experience make a character they want to use in VTube Studio.
+
+## December 30, 2026 · What moves with a layer?
+
+Two layer stacks reproduce the same drawing pixel for pixel. Move the buckle 14 pixels right and 8 down. **A 10 × 6 px gap opens in the gold stripe** just to the left of the buckle in B.
+
+[![A and B match at rest. With the buckle shifted, the stripe in B stops short of the frame.](docs/split.svg)](docs/layers.md)
+
+**Try it offline.** [Download the ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip), unzip it and open `docs/split.html`. Select **At rest → Move → Zoom in → Remove**. The example uses simple shapes and needs only a browser.
+
+[Check your own PNG layers](docs/layers.md) · [Rebuild the example](tools/split_example.py) · [Research results and failures](docs/research.md)
+
+## How a revision works
 
 > Halfway through the turn, her far eye looks too wide. Adjust that part of the movement. Keep the front and side poses, and let me scrub both versions with the same camera.
 
@@ -38,6 +50,8 @@ Only one front view was supplied for this trial. Watch the eyes move before the 
 
 | Run from the repository root | What to inspect |
 | --- | --- |
+| `python -B -m tools.split_example private/split` | [Compare the original, moved layers and backing](docs/layers.md). Install the [Python dependencies](requirements.txt) for the layer tools. |
+| `python -B -m tools.strand_example private/ribbons` | [Check which strand carries a strip of colour, where its root attaches and what crosses in front](docs/layers.md#strands) |
 | `python -B -m inspection.demo` | [Motions and expressions writing the same parameter](inspection/README.md) |
 | `python -B -m dialogue.demo` | [Seeking and restoring a moment across dialogue branches](dialogue/README.md) |
 | `node controls/demo.mjs` | [Strand contact, body gestures, tracking signals and mouth controls](controls/README.md) |

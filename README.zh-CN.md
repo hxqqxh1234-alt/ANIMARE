@@ -1,8 +1,20 @@
 # ANIMARE
 
-[English](README.md) · [下载 ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [搭建与复验](docs/build.zh-CN.md) · [角色与实验记录](docs/cases.zh-CN.md)
+[English](README.md) · [下载 ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) · [搭建与复验](docs/build.zh-CN.md) · [角色与实验记录](docs/cases.zh-CN.md) · [订阅提交动态（Atom）](https://github.com/hxqqxh1234-alt/ANIMARE/commits/main.atom)
 
 **从一张角色图出发，用对话制作和修改可编辑的 Live2D® 半身模型。** ANIMARE 的目标是让没有绑定经验的人也能做出自己愿意在 VTube Studio 里使用的角色。
+
+## 2026 年 12 月 30 日 · 拆件时，哪一笔该跟着动？
+
+两种拆法都能逐像素拼回原图。把扣环向右移 14 像素、向下移 8 像素，B 版扣环左边的金线就露出一道 **10 × 6 像素的断口**。
+
+[![A、B 原位相同。挪开扣环，B 版的金线在环框前断开。](docs/split.svg)](docs/layers.zh-CN.md)
+
+**直接看对照。** [下载 ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip) 并解压，用浏览器打开 `docs/split.html`，依次点 **原位 → 移开 → 放大断处 → 撤下**。样例由几何图形生成，可以离线查看，无需安装制作工具。
+
+[检查自己的 PNG 分件](docs/layers.zh-CN.md) · [重建这个样例](tools/split_example.py) · [研究结果与失败对照](docs/research.zh-CN.md)
+
+## 怎样用对话修改角色
 
 > 她转到一半时，远处那只眼睛显得太宽。只改中间这段，保留正面和转到最侧面时的样子。让我在同一机位来回看。
 
@@ -38,6 +50,8 @@
 
 | 在仓库根目录运行 | 可以检查什么 |
 | --- | --- |
+| `python -B -m tools.split_example private/split` | [对比原稿、移动后的分件和底面](docs/layers.zh-CN.md)。拆件工具需先安装 [Python 依赖](requirements.txt)。 |
+| `python -B -m tools.strand_example private/ribbons` | [检查谁带走色块、根部是否脱开、交叉处谁在前](docs/layers.zh-CN.md#strands) |
 | `python -B -m inspection.demo` | [多个动作或表情是否写入同一参数](inspection/README.md) |
 | `python -B -m dialogue.demo` | [分支、跳转和存读档能否回到同一时刻](dialogue/README.md) |
 | `node controls/demo.mjs` | [发束接触、身体动作、追踪信号与口型控制](controls/README.zh-CN.md) |

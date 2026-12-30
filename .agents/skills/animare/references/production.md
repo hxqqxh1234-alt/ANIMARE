@@ -13,6 +13,16 @@ python -B "$tool/flow.py" intake $case $image
 
 The intake command retains the original bytes, pixel dimensions, EXIF orientation and SHA-256. Inspect the drawing. Record the front reference, crop, actual transparency, lighting, expression and what each border cuts off. Work in one unmirrored canvas with the origin at upper left. Write down scale, translation and any orientation correction. For extra views, align stable garment features before fitting head landmarks. A hidden landmark is missing evidence.
 
+## Separate and check the artwork
+
+Keep static work in a new directory such as `private/portrait/layers/`. Follow [the layer guide](../../../../docs/layers.md) or [中文说明](../../../../docs/layers.zh-CN.md). Before refining a mask, document the relative movement at each risky boundary. Identify the mark that travels, the surface revealed behind it, any true opening and colours that must stay out. Use the requested framing and movement range. A single illustration may leave multiple plausible answers.
+
+Run `python -B -m turnrig.split_review plan PLAN` on the planned actions. Preserve the rough cut, the state before painting and the revised layers. Export ordinary RGBA crops in the original draw order. Compare both versions under one plan with `python -B -m turnrig.split_review check PLAN SOURCE CURRENT_LAYOUT NEW_OUTPUT --map CURRENT_MAP --before OLD_LAYOUT --before-map OLD_MAP`. Omit the two previous-version arguments on the first pass.
+
+Inspect the full neutral difference, both signs of each action, removal, combinations and return. Check a strand's root, its free segment and the order at every crossing separately. Keep unsupported areas for manual completion. Correct violated claims and record unresolved observations. Small changes can be left to the user once the intended motion and backing are sound. Fresh output folders preserve earlier evidence.
+
+The static `layout.json` and the rig `layout.json` have different schemas. Preserve the static review separately. If the user requested a rig, carry the chosen cuts, original crop positions, motion roles and clipping decisions into the rig recipe, then test actual playback. The build command does not run static review automatically.
+
 ## Author the image-specific recipe
 
 Create `v01/source` inside the case. Keep the drawing-specific masks, code, landmarks and choices there. [Beacon](../../../../beacon.py) is a runnable format reference. Do not trace its geometry onto a person. No supplied program infers a complete character design.

@@ -6,7 +6,7 @@ Start with the [Beacon instrument](../beacon.py). It is a four-layer drawing mad
 
 ## 1. Check the portable input
 
-The examples use PowerShell from the repository root. Use a **new** case directory for each run. Tested with 64-bit Python 3.10.11 on Windows. The [requirements](../requirements.txt) pin the tested Pillow and NumPy versions for authoring and image checks. The original Turn Lab, inspection and dialogue examples run on the standard library alone.
+The examples use PowerShell from the repository root. Use a **new** case directory for each run. Tested with 64-bit Python 3.10.11 on Windows. The [requirements](../requirements.txt) pin Pillow, NumPy and OpenCV. The original Turn Lab, inspection and dialogue examples run on the standard library alone.
 
 ```powershell
 python -m venv .venv
@@ -15,6 +15,8 @@ $py = '.\.venv\Scripts\python.exe'
 $tool = '.agents/skills/animare/scripts'
 & $py -B "$tool/flow.py" doctor
 ```
+
+For [layer separation and motion checks](layers.md), you can stop installing tools here. Run `& $py -B -m tools.split_example private/split` and open `private/split/review/index.html`. This CPU workflow takes a motion plan and cropped PNGs. Beacon below uses a separate rig layout.
 
 ```powershell
 $case = 'private/beacon'
