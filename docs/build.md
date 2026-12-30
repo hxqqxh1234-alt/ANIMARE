@@ -4,6 +4,8 @@
 
 Start with the [Beacon instrument](../beacon.py). It is a four-layer drawing made from simple shapes. A moving light and its pointer share one cage. A larger cage lifts the whole instrument. A successful run should move the pointer without separating it from the light. No supplied illustration, account, camera or tracking data is needed.
 
+For the eight-layer Signal instrument, start with [Studio](../studio/README.md) and the [motion guide](motion.md). The four-layer Beacon project below exercises the earlier workflow.
+
 ## 1. Check the portable input
 
 The examples use PowerShell from the repository root. Use a **new** case directory for each run. Tested with 64-bit Python 3.10.11 on Windows. The [requirements](../requirements.txt) pin Pillow, NumPy and OpenCV. The original Turn Lab, inspection and dialogue examples run on the standard library alone.
@@ -97,4 +99,4 @@ For integration checks, set `$env:ANIMARE_TEST_EDITOR = $env:PSD2LIVE_EXE` befor
 
 ANIMARE supplies the authoring workflow, validation and local client code, review tools, synthetic fixtures and control experiments. The editor generates the project and compiles the runtime. The optional native library evaluates the model. FFmpeg encodes video. None of these external implementations ships here. Check their terms separately.
 
-[The offline viewer](studio.html) plays a finished video. Its display controls use the uniform color transform from the [lighting experiment](studio/actor.frag). For a separate WebGL 2 integration the fragment shader expects a premultiplied character layer, viewport origin, normalized crop, linear fill color and exposure, temperature, side and rim controls. A flattened clip has no separate character alpha. The full internal multi-model studio, model textures and original motion data stay private.
+[The offline viewer](studio.html) plays a finished video. Its display controls use the uniform color transform from the [lighting experiment](studio/actor.frag). For a separate WebGL 2 integration the fragment shader expects a premultiplied character layer, viewport origin, normalized crop, linear fill color and exposure, temperature, side and rim controls. A flattened clip has no separate character alpha. The public workbench uses its own synthetic project. Character textures and original motion data stay private.

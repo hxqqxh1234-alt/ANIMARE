@@ -17,7 +17,7 @@ Pin the reported side, camera, background and moment. Distinguish missing paint,
 
 Copy the necessary editable inputs to a new version. Change the smallest region that addresses the cause. Freeze and build again using [production](production.md). If only reproducing, a copied verified `input/` is sufficient. Reuse the same pose file, output size, clock, physics settings and frame numbering. Compare `frames.json`, `playback.json` and actual images. Make a new directory for each capture. Report what moved and what remained unchanged. Avoid claiming a fix from a score alone.
 
-Use only the command corresponding to the chosen action. The following commands demonstrate the selection history, including how to return to the earlier build.
+Use only the command corresponding to the chosen action. The following commands demonstrate the earlier selection workflow. A new production selection also needs `--physics-qc` and, where a turn review is required, `--turn-qc`. Use [the reviewed evidence for that exact version](../../../../docs/motion.md). An edited frame, stale review or changed input calls for a fresh check.
 
 ```powershell
 python -B "$tool/flow.py" select $case v01 --note "Initial verified build"

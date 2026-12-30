@@ -77,11 +77,12 @@ Local variants of Pip 04 used scripted signals on real rigs to hold other condit
 
 | Environment | What it does |
 | --- | --- |
-| Local authoring workbench | Pan and zoom, scrub two synchronized views, inspect the eyes, mouth and hair tips, and restore a saved pose, camera and time. Presets play back precomputed native mesh and physics results. Manual poses use interpolation. |
+| [Offline Studio](../studio/README.md) | Open the Signal project, alternate two turns at the same pose, isolate a point and direct a branching show. Manual preview holds physics fixed. |
+| Local character experiment | Pan and zoom, scrub two synchronized views, inspect the eyes, mouth and hair tips, and restore a saved pose, camera and time. Presets play back precomputed native mesh and physics results. Manual poses use interpolation. |
 | Local lighting experiment | Change the background, character exposure, ambient color, warmth, side light, rim light and full-frame grade independently. Save and import settings. Changing only the background left the character pixels intact in browser checks. |
 | [Public clip viewer](studio.html) | Seek, change speed, zoom and compare four full-frame looks on the 120-frame GPT娘 clip. The background is baked in. A separate [shader](studio/actor.frag) requires an isolated character layer for character lighting. |
 
-The local workbench embeds private textures and motion data. The public viewer loads only the approved clip. A separate fine-line study compared higher sampling on stills while retaining the original motion output. Check for missing layers, edge transparency and positional drift before changing the sampling method.
+The workbench is available without the private projects. The separate clip viewer loads only the approved footage. A separate fine-line study compared higher sampling on stills while retaining the original motion output. Check for missing layers, edge transparency and positional drift before changing the sampling method.
 
 <a id="dialogue"></a>
 ## Interactive portraits · Three performances of one scene
@@ -173,6 +174,8 @@ The routine production turns recorded about 29.20 million cumulative tokens, inc
 </details>
 
 ## What you can verify from the repository
+
+[Signal](progress.md) adds a second instrument with eight layers. Follow the [motion guide](motion.md) to compare native and authored turns, replay the cord and inspect matched stills.
 
 Run the four-layer [Beacon](build.md) instrument through save, reopen, export and native playback. The local integration test measured a 224 px horizontal sweep and a 36 px lift, then checked 120 decoded frames. Outputs include an editable project, a `.cmo3` file and a VTube Studio package. The reopen test uses the saved `.psd2live` project. The `.cmo3` file was hashed. Opening it in Cubism Editor remains unverified.
 

@@ -4,7 +4,19 @@
 
 **Create and revise an editable Live2D® portrait through conversation, starting with one illustration.** ANIMARE aims to help people with no rigging experience make a character they want to use in VTube Studio.
 
-## December 30, 2026 · What moves with a layer?
+## December 30, 2026 · Try a turn in Studio
+
+[Download the ZIP](https://github.com/hxqqxh1234-alt/ANIMARE/archive/refs/heads/main.zip), unzip it and open **`studio/index.html`** in a browser. Choose **Try Signal → Turn**. Drag toward the top right and press Space to alternate versions. The ticks stay evenly spaced as the dial slides. When the dial turns, the red ticks on the right draw closer. Use **Isolate** to hold one point still and inspect the shape around it.
+
+[![Offline Studio playing the eight-layer Signal instrument as its needle sweeps across the dial](docs/signal.webp)](studio/README.md)
+
+**Also in this update**
+
+- [Direct *Last ferry*](studio/README.md). Load a script, edit a line or camera move and try the west and east piers. The workbench and original instrument run offline.
+- [Reproduce the turn, spring and interruption checks](docs/motion.md). Inspect mounts, silhouettes, material points, the cord after a stop and which channels gestures and speech control.
+- [Read the week's experiments and counterexamples](docs/progress.md). Why can a lock of hair still look flat after its parting turns? How can every segment move while the tip barely travels?
+
+## What moves with a layer?
 
 Two layer stacks reproduce the same drawing pixel for pixel. Move the buckle 14 pixels right and 8 down. **A 10 × 6 px gap opens in the gold stripe** just to the left of the buckle in B.
 
@@ -31,7 +43,7 @@ These results come from separate characters and local prototypes. Read the [case
 | [Turn both ways and keep the expression](docs/cases.md#turns) | Five drawings guided the eye sockets, jaw and ears through both turns. The rig retained independent gaze, blinking, six expressions and hair physics. |
 | [Keep ears, neck and long hair attached](docs/cases.md#attachments) | The ears drifted less at the same turn range. Across 2,268 poses, cases of upper-neck exposure beyond 1% of neck width fell from 100 to 0. Abrupt stops revealed how individual locks settled. |
 | [Direct the face and upper body](docs/cases.md#performance) | With a fixed opening and smile, the mouth could round or spread. A local rig could lean, shift weight and lift alternate shoulders. During one lean the chest ornament moved 26 px while the nose stayed still. |
-| [Review a performance in ANIMARE Studio](docs/cases.md#studio) | The local workbench supports free framing, synchronized views, frame stepping and saved camera positions. A lighting prototype separates the background, character lighting and final grade. |
+| [Review a performance in ANIMARE Studio](docs/cases.md#studio) | The public workbench supports matched poses, frame stepping, saved cameras and branching scenes. A separate local lighting prototype controls the background, character lighting and final grade. |
 | [Stage interactive dialogue](docs/cases.md#dialogue) | Three browser performances of the same script supported branching, interruption, saving and restoring. The repository includes a timing example for this kind of scene. |
 
 ## One front view · GPT娘
@@ -63,6 +75,6 @@ Explore the code · [Turn geometry](docs/engineering-notes.en.md) · [Attachment
 
 ANIMARE stands for *A Natural-language Interface for Model Authoring, Rigging and Evaluation*. It is experimental. We have yet to test whether someone new to rigging can repeat the full workflow with unfamiliar artwork on another machine.
 
-**Source is public for inspection. No open-source license has been granted.** The repository contains authoring tools, experiments and examples. The full local Studio and character projects remain private. Other characters appear in text only. Original art, separated layers, character models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
+**Source is public for inspection. No open-source license has been granted.** The repository includes authoring tools, the offline workbench, experiments and synthetic examples. Character-specific Studio data and projects remain private. Other characters appear in text only. Character artwork, character layers, models, tracking recordings, third-party source, SDKs and runtime binaries are excluded.
 
 This is an independent project developed with AI assistance. GPT娘 is an unofficial character study. No affiliation with or endorsement by OpenAI, Live2D or other tool makers is implied.

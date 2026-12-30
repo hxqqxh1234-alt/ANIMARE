@@ -13,6 +13,8 @@ python -B "$tool/flow.py" intake $case $image
 
 The intake command retains the original bytes, pixel dimensions, EXIF orientation and SHA-256. Inspect the drawing. Record the front reference, crop, actual transparency, lighting, expression and what each border cuts off. Work in one unmirrored canvas with the origin at upper left. Write down scale, translation and any orientation correction. For extra views, align stable garment features before fitting head landmarks. A hidden landmark is missing evidence.
 
+For planned production checks, add `--production` at intake and keep the per-version parts and motion plans described in [the motion guide](../../../../docs/motion.md). To bind a common movement plan across revisions, supply `--split-plan PLAN` at intake. Choose the workflow before creating the case. The commands above keep the earlier workflow available.
+
 ## Separate and check the artwork
 
 Keep static work in a new directory such as `private/portrait/layers/`. Follow [the layer guide](../../../../docs/layers.md) or [中文说明](../../../../docs/layers.zh-CN.md). Before refining a mask, document the relative movement at each risky boundary. Identify the mark that travels, the surface revealed behind it, any true opening and colours that must stay out. Use the requested framing and movement range. A single illustration may leave multiple plausible answers.
@@ -31,6 +33,8 @@ Create `v01/source` inside the case. Keep the drawing-specific masks, code, land
 2. Write `layout.json` in `psd2live-layout` version 1. Give it a name, a pixel `canvas` with width and height, and `layers` in back-to-front order. Each layer needs a unique `id` and `name`, `tags`, integer `rect` (left, top, width, height) and `image` (local PNG path, width, height). Retain alpha and match both dimensions. Never include unrelated files in a bundle.
 3. Build a `turnrig.model.Plan` with meaningful parameter ranges, defaults and key grids. In `warp` the rectangle is (x, y, width, height) in design units, the resolution counts cells, and the transform returns the destination point. Every combination of named keys is required, including neutral. Write parents before children that share the same parent. Keep skull, jaw, gaze and hair roots related, taper movement through the neck to the collar. Give loose tips room to move. Use explicit foreground occlusion and check both yaw signs. For appropriate subjects see [ear and neck tests](../../../../tests/test_cervical.py), [hair attachments](../../../../tests/test_scalp.py) and [intermediate poses](../../../../turnlab.py).
 4. Use `turnrig.model.write_json` for `poses.json` and `*.motion3.json`. A test clip from `turnrig.motion.motion(rows, fps, plan.spec["parameters"])` needs one final endpoint sample. Give every row the same channels. Avoid driving a real physics output twice. Save a group manifest such as `{"Trial":[{"File":"Trial.motion3.json","FadeInTime":0,"FadeOutTime":0}]}` beside the clip. Keep tracking maps separate from authored animation.
+
+For a production case, include `source/parts.json`. Review the registered stack, contact estimates, material revealed by motion and any fine strokes important at display size. Run `flow.py qc CASE VERSION --out EVIDENCE` before the build and again on the frozen input if it changed. Save evidence outside the source, input and build folders. A missing measurement remains unknown.
 
 ## Build and inspect
 
