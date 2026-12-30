@@ -31,6 +31,9 @@ Thumbs.db
 node_modules/
 *.psd2live
 *.vtube.json
+*.animare
+*.show.json
+*.dialogue.json
 *.physics3.json
 *.pose3.json
 *.exp3.json
@@ -47,3 +50,7 @@ node_modules/
 !docs/media/GPT.mp4
 !docs/media/GPT.gif
 !docs/media/GPT.jpg
+!docs/signal.webp
+!docs/turn.jpg
+!studio/last-ferry.dialogue.json
+!studio/last-ferry.zh-CN.dialogue.json

@@ -1,0 +1,10 @@
+{
+  "title": "Signal",
+  "baseName": "Flat",
+  "otherName": "Turn",
+  "views": {
+    "daily": ["Dial", 300, 300, 600, 566],
+    "head": ["Dial detail", 300, 263, 468, 454]
+  },
+  "defaultView": "daily"
+}

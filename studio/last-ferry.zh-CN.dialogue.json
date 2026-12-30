@@ -1,0 +1,154 @@
+{
+  "schema": "animare.dialogue/1",
+  "scene_id": "last_ferry_zh",
+  "revision": 1,
+  "title": "末班渡船",
+  "presentation": {
+    "mode": "silent",
+    "audio": []
+  },
+  "control": {
+    "clock": "line_ms",
+    "interval": "[start_ms,end_ms)",
+    "interpolation": "linear",
+    "exclusive": true,
+    "unowned": "default",
+    "additional_writers": false,
+    "defaults": {
+      "ParamDial": 0,
+      "ParamHeadPitch": 0,
+      "ParamHeadRoll": 0,
+      "ParamHeadYaw": 0,
+      "ParamPort": 0,
+      "ParamStarboard": 0
+    }
+  },
+  "state": {
+    "entry": "look"
+  },
+  "common": [
+    "look",
+    "ask"
+  ],
+  "choice": {
+    "id": "pier",
+    "options": [
+      {
+        "option_id": "westChoice",
+        "branch_id": "west",
+        "label_line_id": "westFlag"
+      },
+      {
+        "option_id": "eastChoice",
+        "branch_id": "east",
+        "label_line_id": "eastFlag"
+      }
+    ],
+    "after_line_id": "ask"
+  },
+  "branches": {
+    "west": {
+      "lines": [
+        "westFlag",
+        "westReply"
+      ],
+      "result": {
+        "emotion": "西栈桥 · 开船了"
+      }
+    },
+    "east": {
+      "lines": [
+        "eastFlag",
+        "eastReply"
+      ],
+      "result": {
+        "emotion": "东栈桥 · 开船了"
+      }
+    }
+  },
+  "lines": {
+    "look": {
+      "duration_ms": 2100,
+      "speaker": "信号员",
+      "text": "末班渡船到了。",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadYaw","source":"studio/curve","cue_id":"HeadYaw","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2100,"start_value":0,"end_value":0,"via":[[260,-8],[700,-21],[1420,21],[1880,5]]},
+        {"channel":"ParamHeadPitch","source":"studio/curve","cue_id":"HeadPitch","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2100,"start_value":0,"end_value":0,"via":[[240,4],[790,-2],[1330,8],[1770,4]]},
+        {"channel":"ParamDial","source":"studio/curve","cue_id":"Dial","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2100,"start_value":0,"end_value":0,"via":[[320,-0.35],[820,-0.55],[1400,0.45],[1680,0.4]]}
+      ],
+      "branch_id": "common"
+    },
+    "ask": {
+      "duration_ms": 1500,
+      "speaker": "信号员",
+      "text": "你在哪边上船？",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadRoll","source":"studio/curve","cue_id":"HeadRoll","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1500,"start_value":0,"end_value":0,"via":[[310,-6],[960,-6],[1270,1]]},
+        {"channel":"ParamHeadPitch","source":"studio/curve","cue_id":"HeadPitch","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1500,"start_value":0,"end_value":0,"via":[[630,8],[940,8]]}
+      ],
+      "branch_id": "common"
+    },
+    "westFlag": {
+      "duration_ms": 1900,
+      "speaker": "信号员",
+      "text": "西栈桥",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadYaw","source":"studio/curve","cue_id":"HeadYaw","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[300,-13],[650,-25],[1500,-25]]},
+        {"channel":"ParamDial","source":"studio/curve","cue_id":"Dial","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[260,-0.2],[610,-0.8],[1480,-0.8]]},
+        {"channel":"ParamPort","source":"studio/curve","cue_id":"Port","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[160,0],[530,1],[910,0.83],[1210,1],[1470,1],[1800,0]]}
+      ],
+      "branch_id": "west"
+    },
+    "westReply": {
+      "duration_ms": 2450,
+      "speaker": "信号员",
+      "text": "芦苇里有盏灯。看到你了！",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadPitch","source":"studio/curve","cue_id":"HeadPitch","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[210,-6],[570,9],[1020,-4],[1280,2],[1650,0]]},
+        {"channel":"ParamPort","source":"studio/curve","cue_id":"Port","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[660,0],[990,1],[1830,1],[2180,0]]},
+        {"channel":"ParamStarboard","source":"studio/curve","cue_id":"Starboard","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[760,0],[1150,1],[1810,1],[2280,0]]}
+      ],
+      "branch_id": "west"
+    },
+    "eastFlag": {
+      "duration_ms": 1900,
+      "speaker": "信号员",
+      "text": "东栈桥",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadYaw","source":"studio/curve","cue_id":"HeadYaw","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[300,13],[650,25],[1500,25]]},
+        {"channel":"ParamDial","source":"studio/curve","cue_id":"Dial","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[260,0.2],[610,0.8],[1480,0.8]]},
+        {"channel":"ParamStarboard","source":"studio/curve","cue_id":"Starboard","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":1900,"start_value":0,"end_value":0,"via":[[160,0],[530,1],[910,0.83],[1210,1],[1470,1],[1800,0]]}
+      ],
+      "branch_id": "east"
+    },
+    "eastReply": {
+      "duration_ms": 2450,
+      "speaker": "信号员",
+      "text": "红船屋旁边？看到你了！",
+      "note": "",
+      "audio_id": null,
+      "captions": [],
+      "tracks": [
+        {"channel":"ParamHeadPitch","source":"studio/curve","cue_id":"HeadPitch","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[210,-6],[570,9],[1020,-4],[1280,2],[1650,0]]},
+        {"channel":"ParamPort","source":"studio/curve","cue_id":"Port","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[660,0],[990,1],[1830,1],[2180,0]]},
+        {"channel":"ParamStarboard","source":"studio/curve","cue_id":"Starboard","owner":"motion","take":"overwrite","release":"default","start_ms":0,"end_ms":2450,"start_value":0,"end_value":0,"via":[[760,0],[1150,1],[1810,1],[2280,0]]}
+      ],
+      "branch_id": "east"
+    }
+  }
+}
